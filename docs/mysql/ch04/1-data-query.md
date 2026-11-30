@@ -8,20 +8,30 @@ slug: /mysql/ch04/1-data-query
 tags: [MySQL, 第四章, DML, 对口升学]
 ---
 
+数据查询是从数据表中按照指定条件筛选数据的过程。
+
+SELECT语句是SQL中的查询语句。用于查询数据表中的数据。
+
 ## 知识点
 
 ### 4.1.1 基本查询
 
 **SELECT 语句基本结构**：
 
+这是一个完整的 SELECT 语句，包括七个子句
+
 ```sql
-SELECT [DISTINCT] 字段列表 | 表达式 | *
-FROM 表名
-[WHERE 条件]
-[GROUP BY 分组字段 [HAVING 分组条件]]
-[ORDER BY 排序字段 [ASC|DESC]]
-[LIMIT 起始位置, 记录数];
+SELECT [DISTINCT] 字段列表 | 表达式 | *   --①SELECT子句
+[FROM 表名]                             --②FROM子句
+[WHERE 条件]                            --③WHERE子句
+[GROUP BY 分组列 [ASC|DESC]]            --④GROUP BY子句
+[HAVING 分组条件]                       --H⑤AVING子句
+[ORDER BY 排序列 [ASC|DESC]]            --⑥ORDER BY子句
+[LIMIT [偏移量,] 行数];                  --⑦LIMIT子句
+
 ```
+
+示例
 
 ```sql
 SELECT * FROM students;                       -- 查询所有字段
@@ -31,9 +41,20 @@ SELECT sname AS 姓名, sage 年龄 FROM students;        -- 设置别名（AS �
 SELECT DISTINCT ssex FROM students;           -- 消除重复行
 ```
 
-- `*` 表示查询所有字段；
-- `AS` 用于设置字段或表的别名，可省略；
-- `DISTINCT` 用于去掉重复的结果行。
+**注意：SELECT 语句执行顺序**： 虽然我们写 SQL 是从上往下写的，但 MySQL 执行时有一定的逻辑顺序，简化版如下：
+
+1. FROM → 先确定数据来源的表
+2. WHERE → 对数据进行筛选
+3. GROUP BY → 分组
+4. HAVING → 对分组后结果筛选
+5. SELECT → 选择要展示的字段 / 计算
+6. ORDER BY → 排序
+7. LIMIT → 限制返回条数
+
+所以，写 SQL 时虽然顺序是 SELECT ... FROM ... WHERE ...，但理解执行逻辑有助于写出高效查询。
+
+
+
 
 ### 4.1.2 条件查询：`WHERE`
 
@@ -112,6 +133,189 @@ FROM students s RIGHT JOIN courses c ON s.cno = c.cno;
 - `ON` 指定连接条件；
 - `INNER JOIN` 可简写为 `JOIN`；
 - 连接条件写在 `ON` 后用 `ON`，写在 `WHERE` 中用逗号分隔表（旧式写法）。
+
+
+多表连接查询，本质是**把多张表按某种条件“拼”成一张结果集**。理解的关键是抓住两件事：
+
+1. **连接条件**：用什么字段把两张表关联起来，通常是 `ON a.id = b.a_id`。
+2. **保留哪些行**：`INNER JOIN`、`LEFT JOIN`、`RIGHT JOIN` 的区别就在于“匹配不上的行要不要保留”。
+
+下面用两张简单的表举例。
+
+---
+
+**学生表 `students`**
+
+| id | name | class_id |
+|---|---|---|
+| 1 | 张三 | 101 |
+| 2 | 李四 | 102 |
+| 3 | 王五 | NULL |
+| 4 | 赵六 | 103 |
+
+**班级表 `classes`**
+
+| id | class_name |
+|---|---|
+| 101 | 一班 |
+| 102 | 二班 |
+| 104 | 四班 |
+
+注意：
+
+- 学生“王五”的 `class_id` 是 `NULL`，没有班级；
+- 学生“赵六”的 `class_id = 103`，但班级表里没有 103；
+- 班级表里“104 四班”没有学生。
+
+---
+
+ 1. INNER JOIN：只保留两边都匹配上的行
+
+```sql
+SELECT s.id, s.name, c.class_name
+FROM students s
+INNER JOIN classes c ON s.class_id = c.id;
+```
+
+结果：
+
+| id | name | class_name |
+|---|---|---|
+| 1 | 张三 | 一班 |
+| 2 | 李四 | 二班 |
+
+理解：
+
+- 只有 `students.class_id = classes.id` 能对上的行才出现；
+- 王五 `class_id` 为 `NULL`，匹配不上，丢掉；
+- 赵六 `class_id = 103`，班级表没有 103，丢掉；
+- 四班没有学生，也丢掉。
+
+一句话：**INNER JOIN 取交集。**
+
+---
+
+2. LEFT JOIN：保留左表全部行，右表匹配不上补 NULL
+
+```sql
+SELECT s.id, s.name, c.class_name
+FROM students s
+LEFT JOIN classes c ON s.class_id = c.id;
+```
+
+结果：
+
+| id | name | class_name |
+|---|---|---|
+| 1 | 张三 | 一班 |
+| 2 | 李四 | 二班 |
+| 3 | 王五 | NULL |
+| 4 | 赵六 | NULL |
+
+理解：
+
+- 左表 `students` 的 4 行全部保留；
+- 张三、李四能匹配到班级；
+- 王五 `class_id` 为 `NULL`，匹配不上，右表字段补 `NULL`；
+- 赵六 `class_id = 103`，班级表没有，右表字段补 `NULL`；
+- 右表“四班”没有学生，不会出现，因为左表没有对应行。
+
+一句话：**LEFT JOIN 以左表为准，左表行一个不少。**
+
+---
+
+3. RIGHT JOIN：保留右表全部行，左表匹配不上补 NULL
+
+```sql
+SELECT s.id, s.name, c.class_name
+FROM students s
+RIGHT JOIN classes c ON s.class_id = c.id;
+```
+
+结果：
+
+| id | name | class_name |
+|---|---|---|
+| 1 | 张三 | 一班 |
+| 2 | 李四 | 二班 |
+| NULL | NULL | 四班 |
+
+理解：
+
+- 右表 `classes` 的 3 行全部保留；
+- 一班、二班能匹配到学生；
+- 四班没有学生，左表字段补 `NULL`；
+- 王五、赵六因为不是右表行，不会出现。
+
+一句话：**RIGHT JOIN 以右表为准，右表行一个不少。**
+
+---
+
+4. 对比记忆
+
+| 连接类型 | 保留哪边 | 匹配不上怎么办 |
+|---|---|---|
+| `INNER JOIN` | 两边都匹配的行 | 不保留 |
+| `LEFT JOIN` | 左表全部行 | 右表字段补 `NULL` |
+| `RIGHT JOIN` | 右表全部行 | 左表字段补 `NULL` |
+
+可以画成集合关系：
+
+```text
+INNER JOIN：A ∩ B
+LEFT JOIN ：A 全部 + A∩B 对应的 B
+RIGHT JOIN：B 全部 + A∩B 对应的 A
+```
+
+---
+
+5. 一个常见坑：LEFT JOIN 后加 WHERE 条件
+
+```sql
+SELECT s.name, c.class_name
+FROM students s
+LEFT JOIN classes c ON s.class_id = c.id
+WHERE c.class_name = '一班';
+```
+
+这个查询看起来像 `LEFT JOIN`，但 `WHERE c.class_name = '一班'` 会过滤掉右表为 `NULL` 的行，结果只剩张三，效果接近 `INNER JOIN`。
+
+如果本意是“保留所有学生，只显示一班信息”，应该把条件放到 `ON` 里：
+
+```sql
+SELECT s.name, c.class_name
+FROM students s
+LEFT JOIN classes c
+  ON s.class_id = c.id
+ AND c.class_name = '一班';
+```
+
+这样所有学生都会保留，匹配不上一班的显示 `NULL`。
+
+---
+
+6. 多表连接示例
+
+三张表：学生、班级、学校。
+
+```sql
+SELECT s.name, c.class_name, sch.school_name
+FROM students s
+INNER JOIN classes c ON s.class_id = c.id
+INNER JOIN schools sch ON c.school_id = sch.id;
+```
+
+理解方式：先 `students` 和 `classes` 连接，再把结果和 `schools` 连接。每个 `JOIN` 都是一次“按条件拼表”，可以链式继续写。
+
+---
+
+总结
+
+- `INNER JOIN`：只要匹配上的，取交集。
+- `LEFT JOIN`：左表全保留，右表匹配不上补 `NULL`。
+- `RIGHT JOIN`：右表全保留，左表匹配不上补 `NULL`。
+- 连接条件写在 `ON`，过滤条件写在 `WHERE`；在 `LEFT JOIN` 中要特别注意 `WHERE` 对右表字段的过滤会改变“保留左表全部行”的效果。
+- 多表连接就是多个 `JOIN` 依次拼接，理解好每一次连接保留哪边，就不会乱。
 
 ### 4.1.6 子查询
 
