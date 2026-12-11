@@ -233,171 +233,112 @@ const sidebars = {
       id: 'mysql/data',
       label: '数据表',
     },
-    // 项目一：绪论
+    // 第一章：数据库基础理论
     {
       type: 'category',
-      label: '项目一 绪论',
+      label: '一、数据库基础理论',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj1/task1', // 任务一 数据库系统概述
-        'mysql/proj1/task2', // 任务二 多维数组
-        'mysql/proj1/task3', // 任务三 数组的遍历
+        'mysql/ch01/db-basics', // 1.1 数据库基本概念
+        'mysql/ch01/db-structure', // 1.2 数据库系统结构
+        'mysql/ch01/data-model', // 1.3 数据模型
+        'mysql/ch01/relational-model', // 1.4 关系模型
       ],
     },
-    // 项目二
+    // 第二章：MySQL数据库管理基础
     {
       type: 'category',
-      label: '项目二 MySQL 工具使用',
+      label: '二、MySQL数据库管理基础',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj2/task1-mysql-overview', // 任务一 MySQL概述
-        'mysql/proj2/task2-mysql-install-config', // 任务二 MySQL安装与配置
-        'mysql/proj2/task3-mysql-service-start-stop', // 任务三 MySQL服务启停
-        'mysql/proj2/task4-mysql-login', // 任务四 MySQL登录
+        'mysql/ch02/mysql-overview', // 2.1 MySQL概述
+        'mysql/ch02/install-config', // 2.2 MySQL的安装与配置
+        'mysql/ch02/server-management', // 2.3 MySQL服务器管理
+        'mysql/ch02/client-tools', // 2.4 MySQL客户端管理工具
+        'mysql/ch02/sql-language', // 2.5 SQL结构化查询语言
       ],
     },
-    // 项目三
+    // 第三章：数据定义语言（DDL）
     {
       type: 'category',
-      label: '项目三 MySQL基础知识',
+      label: '三、数据定义语言（DDL）',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj3/task1-sql-overview', // 任务一 SQL概述
-        'mysql/proj3/task2-mysql-data-types', // 任务二 MySQL数据类型
-        'mysql/proj3/task3-mysql-operators', // 任务三 MySQL运算符
-        'mysql/proj3/task4-mysql-functions', // 任务四 MySQL函数
+        'mysql/ch03/database-management', // 3.1 数据库的定义与管理
+        'mysql/ch03/data-types', // 3.2 数据类型
+        'mysql/ch03/table-management', // 3.3 数据表的定义与管理
+        'mysql/ch03/integrity-constraints', // 3.4 数据完整性约束
       ],
     },
-    // 项目四
+    // 第四章：数据操作语言（DML）
     {
       type: 'category',
-      label: '项目四 MySQL数据库管理',
+      label: '四、数据操作语言（DML）',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj4/task1-create-database', // 任务一 创建数据库
-        'mysql/proj4/task2-show-database', // 任务二 查看数据库
-        'mysql/proj4/task3-select-database', // 任务三 选择数据库
-        'mysql/proj4/task4-alter-database', // 任务四 修改数据库
-        'mysql/proj4/task5-drop-database', // 任务五 删除数据库
+        'mysql/ch04/data-query', // 4.1 数据查询
+        'mysql/ch04/data-update', // 4.2 数据更新
+        'mysql/ch04/common-functions', // 4.3 MySQL常用函数
       ],
     },
-    // 项目五
+    // 第五章：数据库对象管理
     {
       type: 'category',
-      label: '项目五 MySQL数据表管理',
+      label: '五、数据库对象管理',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj5/task1-create-table', // 任务一 创建表
-        'mysql/proj5/task2-show-columns', // 任务二 查看表结构
-        'mysql/proj5/task3-alter-table', // 任务三 修改表
-        'mysql/proj5/task4-rename-table', // 任务四 重命名表
-        'mysql/proj5/task5-copy-table', // 任务五 复制表
-        'mysql/proj5/task6-drop-table', // 任务六 删除表
+        'mysql/ch05/index', // 5.1 索引
+        'mysql/ch05/view', // 5.2 视图
+        'mysql/ch05/stored-procedure', // 5.3 存储过程
+        'mysql/ch05/stored-function', // 5.4 存储函数
+        'mysql/ch05/trigger', // 5.5 触发器
+        'mysql/ch05/event', // 5.6 事件
       ],
     },
-    // 项目六
+    // 第六章：数据库设计
     {
       type: 'category',
-      label: '项目六 数据库完整性',
+      label: '六、数据库设计',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj6/task1-entity-integrity', // 任务一 实体完整性
-        'mysql/proj6/task2-referential-integrity', // 任务二 参照完整性
-        'mysql/proj6/task3-user-defined-integrity', // 任务三 用户定义完整性
-        'mysql/proj6/task4-constraint-naming', // 任务四 约束命名
+        'mysql/ch06/design-overview', // 6.1 数据库设计概述
+        'mysql/ch06/design-steps', // 6.2 数据库设计步骤
+        'mysql/ch06/er-model', // 6.3 概念结构设计——E-R模型
+        'mysql/ch06/er-to-relation', // 6.4 逻辑结构设计——E-R模型转换为关系模式
+        'mysql/ch06/normalization', // 6.5 关系模式规范化
       ],
     },
-    // 项目七
+    // 第七章：数据库安全管理
     {
       type: 'category',
-      label: '项目七 数据查询与更新',
+      label: '七、数据库安全管理',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj7/task1-single-table-query', // 任务一 单表查询
-        'mysql/proj7/task2-join-query', // 任务二 连接查询
-        'mysql/proj7/task3-nested-query', // 任务三 嵌套查询
-        'mysql/proj7/task4-insert-data', // 任务四 插入数据
-        'mysql/proj7/task5-update-data', // 任务五 修改数据
-        'mysql/proj7/task6-delete-data', // 任务六 删除数据
+        'mysql/ch07/security-overview', // 7.1 数据库安全性概述
+        'mysql/ch07/user-management', // 7.2 MySQL用户管理
+        'mysql/ch07/privilege-management', // 7.3 数据库权限管理
+        'mysql/ch07/role-management', // 7.4 数据库角色管理
       ],
     },
-    // 项目八
+    // 第八章：数据库备份与恢复
     {
       type: 'category',
-      label: '项目八 索引与视图',
+      label: '八、数据库备份与恢复',
       collapsible: true,
       collapsed: false,
       items: [
-        'mysql/proj8/task1-create-index', // 任务一 创建索引
-        'mysql/proj8/task2-drop-index', // 任务二 删除索引
-        'mysql/proj8/task3-create-view', // 任务三 创建与查看视图
-        'mysql/proj8/task4-use-alter-view', // 任务四 使用与修改视图
-        'mysql/proj8/task5-drop-view', // 任务五 删除视图
+        'mysql/ch08/backup-restore-overview', // 8.1 数据库备份与恢复概述
+        'mysql/ch08/backup', // 8.2 数据库备份
+        'mysql/ch08/restore', // 8.3 数据库恢复
       ],
     },
-    // 项目九
-    {
-      type: 'category',
-      label: '项目九 数据库编程',
-      collapsible: true,
-      collapsed: false,
-      items: [
-        'mysql/proj9/task1-trigger-overview-create', // 任务一 触发器概述与创建
-        'mysql/proj9/task2-trigger-view-drop', // 任务二 查看与删除触发器
-        'mysql/proj9/task3-event-overview-create', // 任务三 事件概述与创建
-        'mysql/proj9/task4-event-query-manage', // 任务四 查询与管理事件
-        'mysql/proj9/task5-procedure-overview-create', // 任务五 存储过程概述与创建
-        'mysql/proj9/task6-procedure-call-manage', // 任务六 调用与管理存储过程
-        'mysql/proj9/task7-stored-function', // 任务七 存储函数
-      ],
-    },
-    // 项目十
-    {
-      type: 'category',
-      label: '项目十 数据库设计',
-      collapsible: true,
-      collapsed: false,
-      items: [
-        'mysql/proj10/task1-requirement-analysis', // 任务一 需求分析
-        'mysql/proj10/task2-conceptual-design', // 任务二 概念结构设计
-        'mysql/proj10/task3-logical-design', // 任务三 逻辑结构设计
-        'mysql/proj10/task4-physical-design', // 任务四 物理结构设计
-        'mysql/proj10/task5-implementation-maintenance', // 任务五 数据库的实施和维护
-        'mysql/proj10/task6-normalization', // 任务六 关系模式的规范化
-      ],
-    },
-    // 项目十一
-    {
-      type: 'category',
-      label: '项目十一 数据库安全',
-      collapsible: true,
-      collapsed: false,
-      items: [
-        'mysql/proj11/task1-security-overview', // 任务一 数据库安全概述
-        'mysql/proj11/task2-user-management', // 任务二 用户管理
-        'mysql/proj11/task3-privilege-management', // 任务三 权限管理
-        'mysql/proj11/task4-role-management', // 任务四 角色管理
-      ],
-    },
-    // 项目十二
-    {
-      type: 'category',
-      label: '项目十二 数据库备份和恢复',
-      collapsible: true,
-      collapsed: false,
-      items: [
-        'mysql/proj12/task1-backup-overview', // 任务一 数据库备份概述
-        'mysql/proj12/task2-mysqldump-backup', // 任务二 使用MYSQLDUMP命令进行备份
-        'mysql/proj12/task3-data-recovery', // 任务三 MySQL数据恢复
-      ],
-    }
   ],
   // ============ 计算机应用基础 教程侧边栏 ============
   computerBasicSidebar: [
