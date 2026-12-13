@@ -252,6 +252,21 @@ DELIMITER ;
 | IF                      | 判断成绩是否合法          |
 | END IF                  | 结束条件判断              |
 
+MySQL 触发器里，`FOR EACH ROW` 不是只有它，但**在标准 MySQL（InnoDB）里你实际能用的就这一个**。
+
+语法上触发器的触发粒度分两类：
+1. **`FOR EACH ROW`**：行级触发器。每修改一行，触发器执行一次，MySQL 唯一支持的。
+2. **`FOR EACH STATEMENT`**：语句级触发器。一条 SQL 不管改多少行，只触发一次。
+   - MySQL **不支持**这个写法，写上去会报错；PostgreSQL、Oracle 等数据库才有。
+
+补充考点：
+- MySQL 触发器定义必须写 `FOR EACH ROW`，不能省略，也没有别的可选粒度；
+- 后面跟 `BEFORE / AFTER INSERT / UPDATE / DELETE`，这些是触发时机和事件，不是用来替换 `FOR EACH ROW` 的选项。
+
+简答版：MySQL 触发器仅支持 `FOR EACH ROW`（行级），不支持语句级 `FOR EACH STATEMENT`。
+
+需要我出一道判断题给学生吗？
+
 这里使用了一个重要关键字：`NEW`。
 
 `NEW.score` 表示即将插入的新成绩。
