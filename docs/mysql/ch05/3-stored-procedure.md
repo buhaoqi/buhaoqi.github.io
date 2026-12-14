@@ -113,6 +113,1343 @@ DROP PROCEDURE [IF EXISTS] 过程名;
 - `OUT` 参数在调用时用 `@变量名` 接收，常有代码填空题。
 
 
+# **存储过程中的常用编程语句总结**
+
+**存储过程（Stored Procedure）是一组预编译并存储在数据库中的 SQL 语句集合**，通过指定名称调用执行。
+
+你可以在存储过程中实现：
+
+- 声明变量、给变量赋值。
+- 查询数据库，并将结果保存到变量。
+- 使用 IF 判断条件。
+- 使用 CASE 进行多分支判断。
+- 使用 WHILE、LOOP 实现循环。
+- 使用游标逐行处理查询结果。
+- 使用事务控制数据的提交与回滚。
+- 使用异常处理机制处理错误。
+
+如果把存储过程理解成一个小程序，那么这些语句就是构成这个程序的基本工具。
+
+## **一、先认识存储过程的基本结构**
+
+一个最简单的存储过程：
+
+```
+DELIMITER //
+
+CREATE PROCEDURE test_procedure()
+BEGIN
+    SELECT 'Hello MySQL';
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL test_procedure();
+```
+
+输出：
+
+```
+Hello MySQL
+```
+
+先认识其中的几个关键语句：
+
+| 语句               | 作用                   |
+| ------------------ | ---------------------- |
+| `DELIMITER //`     | 修改客户端的语句结束符 |
+| `CREATE PROCEDURE` | 创建存储过程           |
+| `BEGIN`            | 开始程序语句块         |
+| `END`              | 结束程序语句块         |
+| `CALL`             | 调用存储过程           |
+| `DELIMITER ;`      | 恢复默认结束符         |
+
+`BEGIN ... END` 相当于一个程序代码块，可以在里面编写多条 SQL 语句和编程语句。
+
+## **二、变量声明：DECLARE**
+
+这是学习存储过程最基础的编程语句之一。
+
+### **1. 基本作用**
+
+`DECLARE` 用于声明局部变量。
+
+语法：
+
+```
+DECLARE 变量名 数据类型;
+```
+
+例如：
+
+```
+DECLARE v_name VARCHAR(50);
+DECLARE v_age INT;
+DECLARE v_score DECIMAL(5,2);
+```
+
+这里声明了三个变量：
+
+| 变量      | 数据类型     | 用途     |
+| --------- | ------------ | -------- |
+| `v_name`  | VARCHAR(50)  | 保存姓名 |
+| `v_age`   | INT          | 保存年龄 |
+| `v_score` | DECIMAL(5,2) | 保存成绩 |
+
+建议给局部变量统一加上 `v_` 前缀，方便和表字段区分。
+
+### **2. 变量赋值：SET**
+
+声明变量后，可以使用 `SET` 赋值。
+
+```
+SET v_name = '张三';
+SET v_age = 18;
+SET v_score = 95.5;
+```
+
+也可以使用表达式：
+
+```
+SET v_score = 90 + 5;
+SET v_age = v_age + 1;
+```
+
+### **3. 完整示例**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE test_variable()
+BEGIN
+    -- 声明变量
+    DECLARE v_name VARCHAR(50);
+    DECLARE v_age INT;
+
+    -- 变量赋值
+    SET v_name = '张三';
+    SET v_age = 18;
+
+    -- 输出变量
+    SELECT v_name AS 姓名, v_age AS 年龄;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL test_variable();
+```
+
+输出：
+
+| 姓名 | 年龄 |
+| ---- | ---- |
+| 张三 | 18   |
+
+**注意：** `DECLARE` 必须放在当前 `BEGIN ... END` 代码块的声明区域，通常要放在所有可执行语句之前。
+
+## **三、查询并赋值：SELECT INTO**
+
+这是你刚刚学习过的内容。
+
+### **1. 基本语法**
+
+```
+SELECT 字段名
+INTO 变量名
+FROM 表名
+WHERE 条件;
+```
+
+它的作用是：
+
+从数据表中查询数据，并把查询结果赋值给变量。
+
+### **2. 示例**
+
+假设有一张成绩表：
+
+```
+scores
+```
+
+| id   | student_name | score |
+| ---- | ------------ | ----- |
+| 1    | 张三         | 90    |
+| 2    | 李四         | 85    |
+| 3    | 王五         | 78    |
+
+创建存储过程：
+
+```
+DELIMITER //
+
+CREATE PROCEDURE get_student_score(
+    IN p_name VARCHAR(50)
+)
+BEGIN
+    DECLARE v_score INT;
+
+    SELECT score
+    INTO v_score
+    FROM scores
+    WHERE student_name = p_name;
+
+    SELECT v_score AS 成绩;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL get_student_score('张三');  -- 90
+```
+
+### **3. 三种赋值方式对比**
+
+| 语句                                     | 作用             |
+| ---------------------------------------- | ---------------- |
+| `DECLARE v_score INT;`                   | 声明变量         |
+| `SET v_score = 90;`                      | 直接赋值         |
+| `SELECT score INTO v_score FROM scores;` | 查询数据库并赋值 |
+
+## **四、参数：IN、OUT、INOUT**
+
+存储过程可以通过参数与外部程序交换数据。
+
+### **1. IN：输入参数**
+
+外部传入数据，存储过程使用。
+
+```
+CREATE PROCEDURE test_in(
+    IN p_age INT
+)
+```
+
+例如：
+
+```
+CALL test_in(18);
+```
+
+这里的 18 就是传入的参数。
+
+### **2. OUT：输出参数**
+
+存储过程向外部返回数据。
+
+```
+DELIMITER //
+CREATE PROCEDURE test_out(
+    OUT p_result INT
+)
+BEGIN
+    SET p_result = 100;
+END//
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL test_out(@result);  -- @result ：用户变量，用来接收存储过程通过 OUT 参数返回的值。简单理解为：@result 是存储过程外部用来接收结果的一个变量。
+
+SELECT @result; -- 100
+```
+
+### **3. INOUT：输入输出参数**
+
+既可以接收外部传入的值，也可以将修改后的值返回。
+
+```
+CREATE PROCEDURE test_inout(
+    INOUT p_num INT
+)
+BEGIN
+    SET p_num = p_num + 10;
+END
+```
+
+调用：
+
+```
+SET @num = 20;
+
+CALL test_inout(@num);
+
+SELECT @num;  -- 30
+```
+
+### **三种参数总结**
+
+| 参数  | 作用       | 是否返回修改后的值 |
+| ----- | ---------- | ------------------ |
+| IN    | 输入       | 否                 |
+| OUT   | 输出       | 是                 |
+| INOUT | 输入和输出 | 是                 |
+
+## **五、条件判断：IF ... ELSEIF ... ELSE**
+
+条件判断是存储过程中最常用的编程语句之一。
+
+### **1. 基本语法**
+
+```
+IF 条件1 THEN
+    -- 条件1成立时执行
+ELSEIF 条件2 THEN
+    -- 条件2成立时执行
+ELSE
+    -- 其他情况执行
+END IF;
+```
+
+注意：MySQL 存储过程使用 `END IF` 结束 IF 结构，不能只写 `END`。
+
+### **2. 示例：判断学生成绩**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE check_score(
+    IN p_score INT
+)
+BEGIN
+    IF p_score >= 90 THEN
+        SELECT '优秀' AS 等级;
+
+    ELSEIF p_score >= 60 THEN
+        SELECT '及格' AS 等级;
+
+    ELSE
+        SELECT '不及格' AS 等级;
+
+    END IF;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL check_score(95); -- 优秀
+CALL check_score(75); -- 及格
+CALL check_score(50); -- 不及格
+```
+
+### **3. 常见条件运算符**
+
+| 运算符        | 含义             | 示例                        |
+| ------------- | ---------------- | --------------------------- |
+| `=`           | 等于             | `age = 18`                  |
+| `<>`          | 不等于           | `age <> 18`                 |
+| `>`           | 大于             | `score > 60`                |
+| `<`           | 小于             | `score < 60`                |
+| `>=`          | 大于等于         | `score >= 60`               |
+| `<=`          | 小于等于         | `score <= 60`               |
+| `AND`         | 并且             | `age > 18 AND age < 30`     |
+| `OR`          | 或者             | `score < 60 OR score > 100` |
+| `NOT`         | 取反             | `NOT age = 18`              |
+| `BETWEEN AND` | 范围判断         | `score BETWEEN 60 AND 100`  |
+| `IN`          | 判断是否在集合中 | `age IN (18, 20)`           |
+| `IS NULL`     | 判断是否为空     | `score IS NULL`             |
+
+## **六、多分支判断：CASE**
+
+`CASE` 也用于条件判断。
+
+如果有多个固定选项，使用 CASE 往往比多个 IF 更直观。
+
+### **1. 第一种写法：简单 CASE**
+
+```
+CASE 变量
+    WHEN 值1 THEN
+        -- 执行语句
+    WHEN 值2 THEN
+        -- 执行语句
+    ELSE
+        -- 默认执行
+END CASE;
+```
+
+示例：
+
+```
+DELIMITER //
+
+CREATE PROCEDURE get_weekday(
+    IN p_day INT
+)
+BEGIN
+    CASE p_day
+        WHEN 1 THEN SELECT '星期一';
+        WHEN 2 THEN SELECT '星期二';
+        WHEN 3 THEN SELECT '星期三';
+        WHEN 4 THEN SELECT '星期四';
+        WHEN 5 THEN SELECT '星期五';
+        WHEN 6 THEN SELECT '星期六';
+        WHEN 7 THEN SELECT '星期日';
+        ELSE SELECT '无效日期';
+    END CASE;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL get_weekday(3); -- 星期三
+```
+
+### **2. 第二种写法：搜索 CASE**
+
+这种写法可以进行复杂条件判断。
+
+```
+CASE
+    WHEN 条件1 THEN
+        -- 执行语句
+    WHEN 条件2 THEN
+        -- 执行语句
+    ELSE
+        -- 默认执行
+END CASE;
+```
+
+例如：
+
+```
+CASE
+    WHEN p_score >= 90 THEN
+        SELECT '优秀';
+
+    WHEN p_score >= 60 THEN
+        SELECT '及格';
+
+    ELSE
+        SELECT '不及格';
+END CASE;
+```
+
+### **IF 和 CASE 怎么选择？**
+
+| 场景                       | 推荐           |
+| -------------------------- | -------------- |
+| 判断一个条件               | IF             |
+| 判断多个复杂条件           | IF             |
+| 根据一个变量匹配不同固定值 | CASE           |
+| 根据多个范围进行判断       | IF 或搜索 CASE |
+
+## **七、循环语句：WHILE**
+
+循环可以让存储过程重复执行某些操作。
+
+例如，重复插入数据、累计计算、批量处理记录等。
+
+### **1. 基本语法**
+
+```
+WHILE 条件 DO
+
+    -- 循环执行的语句
+
+END WHILE;
+```
+
+意思是：
+
+只要条件成立，就一直执行循环体。
+
+条件不成立时，退出循环。
+
+### **2. 示例：计算 1 到 10 的累加和**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE sum_numbers()
+BEGIN
+    -- 声明变量
+    DECLARE v_num INT DEFAULT 1;
+    DECLARE v_sum INT DEFAULT 0;
+
+    -- 开始循环
+    WHILE v_num <= 10 DO
+
+        SET v_sum = v_sum + v_num;
+
+        SET v_num = v_num + 1;
+
+    END WHILE;
+
+    -- 输出结果
+    SELECT v_sum AS 总和;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL sum_numbers();
+```
+
+输出：
+
+```
+55
+```
+
+### **3. 理解循环过程**
+
+| 循环次数 | v_num | v_sum |
+| -------- | ----- | ----- |
+| 初始值   | 1     | 0     |
+| 1        | 1     | 1     |
+| 2        | 2     | 3     |
+| 3        | 3     | 6     |
+| 4        | 4     | 10    |
+| ...      | ...   | ...   |
+| 10       | 10    | 55    |
+
+最后：
+
+```
+v_num = 11
+```
+
+不再满足：
+
+```
+v_num <= 10
+```
+
+所以退出循环。
+
+**特别注意：** 一定要在循环内部修改循环条件涉及的变量，否则可能产生死循环。
+
+## **八、循环语句：REPEAT ... UNTIL**
+
+REPEAT 也是循环语句。
+
+它和 WHILE 最大的区别是：
+
+- WHILE：先判断条件，再执行循环。
+- REPEAT：先执行循环，再判断条件。
+
+### **1. 基本语法**
+
+```
+REPEAT
+
+    -- 循环执行的语句
+
+UNTIL 退出条件
+END REPEAT;
+```
+
+注意：`UNTIL` 后面的条件成立时，循环结束。
+
+### **2. 示例：计算 1 到 10 的累加和**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE sum_numbers_repeat()
+BEGIN
+    DECLARE v_num INT DEFAULT 1;
+    DECLARE v_sum INT DEFAULT 0;
+
+    REPEAT
+
+        SET v_sum = v_sum + v_num;
+
+        SET v_num = v_num + 1;
+
+    UNTIL v_num > 10
+
+    END REPEAT;
+
+    SELECT v_sum AS 总和;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL sum_numbers_repeat();
+```
+
+结果：
+
+```
+55
+```
+
+### **WHILE 和 REPEAT 对比**
+
+| 对比         | WHILE       | REPEAT         |
+| ------------ | ----------- | -------------- |
+| 判断时机     | 先判断      | 后判断         |
+| 最少执行次数 | 0 次        | 1 次           |
+| 结束标志     | `END WHILE` | `END REPEAT`   |
+| 结束条件     | 条件不成立  | UNTIL 条件成立 |
+
+## **九、循环语句：LOOP**
+
+`LOOP` 是一种更灵活的循环结构。
+
+它本身没有循环条件，需要使用 `LEAVE` 主动退出。
+
+### **1. 基本语法**
+
+```
+循环标签: LOOP
+
+    -- 执行语句
+
+    IF 退出条件 THEN
+        LEAVE 循环标签;
+    END IF;
+
+END LOOP;
+```
+
+这里涉及一个新语句：
+
+**LEAVE：退出指定的代码块或循环。**
+
+### **2. 示例：计算 1 到 10 的累加和**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE sum_numbers_loop()
+BEGIN
+    DECLARE v_num INT DEFAULT 1;
+    DECLARE v_sum INT DEFAULT 0;
+
+    my_loop: LOOP
+
+        IF v_num > 10 THEN
+            LEAVE my_loop;
+        END IF;
+
+        SET v_sum = v_sum + v_num;
+
+        SET v_num = v_num + 1;
+
+    END LOOP my_loop;
+
+    SELECT v_sum AS 总和;
+END //
+
+DELIMITER ;
+```
+
+结果同样是：
+
+```
+55
+```
+
+### **3. ITERATE：跳过本次循环**
+
+`ITERATE` 类似其他编程语言中的 `continue`。
+
+它的作用是：跳过当前循环剩余语句，直接进入下一轮循环。
+
+例如：
+
+```
+DELIMITER //
+
+CREATE PROCEDURE test_iterate()
+BEGIN
+    DECLARE v_num INT DEFAULT 0;
+
+    my_loop: LOOP
+
+        SET v_num = v_num + 1;
+
+        IF v_num = 3 THEN
+            ITERATE my_loop;
+        END IF;
+
+        SELECT v_num;
+
+        IF v_num >= 5 THEN
+            LEAVE my_loop;
+        END IF;
+
+    END LOOP my_loop;
+
+END //
+
+DELIMITER ;
+```
+
+输出的数字是：
+
+```
+1
+2
+4
+5
+```
+
+因为当 `v_num = 3` 时，执行了 `ITERATE`，跳过了后面的 `SELECT v_num`。
+
+### **三种循环总结**
+
+| 循环   | 特点         | 退出方式       |
+| ------ | ------------ | -------------- |
+| WHILE  | 先判断条件   | 条件不成立     |
+| REPEAT | 先执行再判断 | UNTIL 条件成立 |
+| LOOP   | 无限循环结构 | LEAVE          |
+
+## **十、流程控制：LEAVE 和 ITERATE**
+
+这两个语句值得单独记忆。
+
+| 语句      | 作用             | 类似 Python |
+| --------- | ---------------- | ----------- |
+| `LEAVE`   | 退出循环或代码块 | `break`     |
+| `ITERATE` | 跳过本轮循环     | `continue`  |
+
+注意：
+
+`LEAVE` 和 `ITERATE` 都需要指定循环标签。
+
+例如：
+
+```
+my_loop: LOOP
+
+    IF v_num = 5 THEN
+        LEAVE my_loop;
+    END IF;
+
+    IF v_num = 3 THEN
+        ITERATE my_loop;
+    END IF;
+
+END LOOP my_loop;
+```
+
+## **十一、判断数据是否存在：EXISTS**
+
+`EXISTS` 是 SQL 查询中的一个非常实用的条件判断方式，在存储过程中经常和 IF 组合使用。
+
+### **1. 基本语法**
+
+```
+IF EXISTS (
+    SELECT 1
+    FROM 表名
+    WHERE 条件
+) THEN
+
+    -- 数据存在时执行
+
+ELSE
+
+    -- 数据不存在时执行
+
+END IF;
+```
+
+### **2. 示例：判断学生是否存在**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE check_student(
+    IN p_name VARCHAR(50)
+)
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM scores
+        WHERE student_name = p_name
+    ) THEN
+
+        SELECT '学生存在' AS 查询结果;
+
+    ELSE
+
+        SELECT '学生不存在' AS 查询结果;
+
+    END IF;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL check_student('张三');
+```
+
+这里的：
+
+```
+SELECT 1
+```
+
+不是查询学生的成绩，而是用来检查是否存在符合条件的记录。
+
+只要找到一条符合条件的记录，`EXISTS` 就返回 TRUE。
+
+**注意：** `EXISTS` 本身不是存储过程专属语句，它是 SQL 的条件表达式。
+
+## **十二、异常处理：DECLARE ... HANDLER**
+
+实际开发中，存储过程可能遇到各种错误。
+
+例如：
+
+- 查询不到数据。
+- 主键重复。
+- 插入数据违反约束。
+- SQL 执行失败。
+
+我们可以通过 `DECLARE ... HANDLER` 设置异常处理机制。
+
+### **1. 基本语法**
+
+```
+DECLARE 处理方式 HANDLER FOR 错误条件
+    执行语句;
+```
+
+常见处理方式：
+
+| 处理方式 | 含义                              |
+| -------- | --------------------------------- |
+| CONTINUE | 处理后继续执行后面的语句          |
+| EXIT     | 处理后退出当前 BEGIN...END 代码块 |
+
+常见错误条件：
+
+| 条件           | 含义             |
+| -------------- | ---------------- |
+| `NOT FOUND`    | 没有找到数据     |
+| `SQLEXCEPTION` | SQL 执行发生异常 |
+| `SQLWARNING`   | SQL 产生警告     |
+
+### **2. 示例：查询不到学生时给出提示**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE get_student_name(
+    IN p_id INT
+)
+BEGIN
+    DECLARE v_name VARCHAR(50);
+
+    -- 没有查询到数据时，继续执行
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET v_name = '学生不存在';
+
+    SELECT name
+    INTO v_name
+    FROM students
+    WHERE id = p_id;
+
+    SELECT v_name AS 学生姓名;
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL get_student_name(999);
+```
+
+输出：
+
+```
+学生不存在
+```
+
+这里需要注意一个重要规则：
+
+**DECLARE HANDLER 必须在当前代码块的其他可执行语句之前声明。**
+
+例如：
+
+```
+BEGIN
+    DECLARE v_name VARCHAR(50);
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET v_name = '不存在';
+
+    -- 从这里开始编写普通 SQL 语句
+END
+```
+
+## **十三、游标：CURSOR**
+
+前面学习的 `SELECT INTO` 有一个限制：
+
+查询结果最多只能有一行。
+
+那么，如果查询结果有 100 行，想逐条处理怎么办？
+
+这时候就需要使用游标（Cursor）。
+
+游标可以理解为：**逐行读取查询结果的一种机制。**
+
+### **1. 游标的基本使用步骤**
+
+游标通常需要四个步骤：
+
+| 步骤 | 语句           | 作用         |
+| ---- | -------------- | ------------ |
+| 1    | DECLARE CURSOR | 声明游标     |
+| 2    | OPEN           | 打开游标     |
+| 3    | FETCH          | 读取一行数据 |
+| 4    | CLOSE          | 关闭游标     |
+
+### **2. 完整示例：逐个读取学生姓名**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE get_all_students()
+BEGIN
+    -- 声明变量
+    DECLARE v_name VARCHAR(50);
+
+    -- 声明结束标志
+    DECLARE done INT DEFAULT 0;
+
+    -- 声明游标
+    DECLARE cur_student CURSOR FOR
+        SELECT name FROM students;
+
+    -- 没有数据时设置结束标志
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET done = 1;
+
+    -- 打开游标
+    OPEN cur_student;
+
+    -- 开始循环
+    read_loop: LOOP
+
+        -- 读取一行
+        FETCH cur_student INTO v_name;
+
+        -- 判断是否读取完毕
+        IF done = 1 THEN
+            LEAVE read_loop;
+        END IF;
+
+        -- 输出当前学生姓名
+        SELECT v_name AS 学生姓名;
+
+    END LOOP;
+
+    -- 关闭游标
+    CLOSE cur_student;
+
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL get_all_students();
+```
+
+如果有三名学生，就会逐条读取并输出三条结果。
+
+### **3. 游标需要记住的知识**
+
+游标涉及的内容比较多，尤其是：
+
+- `CURSOR`
+- `OPEN`
+- `FETCH`
+- `CLOSE`
+- `NOT FOUND`
+- `HANDLER`
+
+它通常与循环配合使用。
+
+## **十四、事务控制：START TRANSACTION、COMMIT、ROLLBACK**
+
+事务是数据库编程中非常重要的概念。
+
+它主要解决一个问题：
+
+**一组 SQL 语句要么全部成功，要么全部撤销，避免只执行了一部分。**
+
+例如，银行转账：
+
+张三给李四转账 100 元，需要执行两条 SQL：
+
+1. 张三账户减少 100 元。
+2. 李四账户增加 100 元。
+
+如果第一步成功，第二步失败，就会产生数据问题。
+
+这时就需要事务。
+
+### **1. 三个基本语句**
+
+| 语句                | 作用                       |
+| ------------------- | -------------------------- |
+| `START TRANSACTION` | 开始事务                   |
+| `COMMIT`            | 提交事务，保存修改         |
+| `ROLLBACK`          | 回滚事务，撤销未提交的修改 |
+
+### **2. 示例：银行转账**
+
+假设有一张账户表：
+
+```
+CREATE TABLE accounts (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    balance DECIMAL(10,2)
+);
+```
+
+创建存储过程：
+
+```
+DELIMITER //
+
+CREATE PROCEDURE transfer_money(
+    IN p_from_id INT,
+    IN p_to_id INT,
+    IN p_amount DECIMAL(10,2)
+)
+BEGIN
+    START TRANSACTION;
+
+    -- 扣除转出账户金额
+    UPDATE accounts
+    SET balance = balance - p_amount
+    WHERE id = p_from_id;
+
+    -- 增加转入账户金额
+    UPDATE accounts
+    SET balance = balance + p_amount
+    WHERE id = p_to_id;
+
+    -- 提交事务
+    COMMIT;
+
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL transfer_money(1, 2, 100);
+```
+
+这里先不考虑账户余额不足、账户不存在等业务校验，重点理解事务的基本结构。
+
+如果发生异常，我们还需要配合异常处理器执行 `ROLLBACK`。
+
+例如：
+
+```
+DELIMITER //
+
+CREATE PROCEDURE transfer_money(
+    IN p_from_id INT,
+    IN p_to_id INT,
+    IN p_amount DECIMAL(10,2)
+)
+BEGIN
+    -- 声明异常处理器
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    UPDATE accounts
+    SET balance = balance - p_amount
+    WHERE id = p_from_id;
+
+    UPDATE accounts
+    SET balance = balance + p_amount
+    WHERE id = p_to_id;
+
+    COMMIT;
+
+END //
+
+DELIMITER ;
+```
+
+这里新增了一个语句：
+
+```
+RESIGNAL;
+```
+
+它的作用是重新抛出当前捕获的异常，让调用者也能知道执行失败。
+
+这样，如果事务中的 SQL 发生异常，就会：
+
+1. 触发异常处理器。
+2. 执行 `ROLLBACK`。
+3. 撤销未提交的事务修改。
+4. 通过 `RESIGNAL` 将异常重新抛出。
+
+注意：事务要真正发挥作用，相关表必须使用支持事务的存储引擎，例如 InnoDB。
+
+## **十五、主动抛出错误：SIGNAL**
+
+有时候 SQL 本身没有发生错误，但业务条件不满足。
+
+例如：
+
+- 成绩不能超过 100 分。
+- 转账金额不能小于等于 0。
+- 学生不存在时不允许录入成绩。
+
+这时候可以使用 `SIGNAL` 主动抛出错误。
+
+### **1. 基本语法**
+
+```
+SIGNAL SQLSTATE '45000'
+SET MESSAGE_TEXT = '错误提示信息';
+```
+
+`45000` 表示用户定义的异常。
+
+### **2. 示例：限制成绩范围**
+
+```
+DELIMITER //
+
+CREATE PROCEDURE add_score(
+    IN p_name VARCHAR(50),
+    IN p_score INT
+)
+BEGIN
+
+    IF p_score < 0 OR p_score > 100 THEN
+
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = '成绩必须在0到100之间';
+
+    END IF;
+
+    INSERT INTO scores(student_name, score)
+    VALUES (p_name, p_score);
+
+END //
+
+DELIMITER ;
+```
+
+调用：
+
+```
+CALL add_score('张三', 120);
+```
+
+MySQL 会返回类似这样的错误：
+
+```
+ERROR 1644 (45000):
+成绩必须在0到100之间
+```
+
+因为执行了 `SIGNAL`，后面的 INSERT 不会继续执行。
+
+## **十六、代码块嵌套：BEGIN ... END**
+
+前面我们已经接触过：
+
+```
+BEGIN
+    -- 语句
+END
+```
+
+其实，`BEGIN ... END` 还可以嵌套使用。
+
+例如：
+
+```
+BEGIN
+
+    DECLARE v_score INT DEFAULT 90;
+
+    IF v_score >= 60 THEN
+
+        BEGIN
+            DECLARE v_level VARCHAR(20);
+
+            SET v_level = '及格';
+
+            SELECT v_level;
+        END;
+
+    END IF;
+
+END
+```
+
+这里有两个代码块：
+
+- 外层 `BEGIN ... END`：存储过程主体。
+- 内层 `BEGIN ... END`：IF 内部的代码块。
+
+每个代码块都有自己的局部变量作用域。
+
+例如，`v_level` 只在内层代码块中有效。
+
+# **十七、常用语句总表**
+
+到这里，我们已经把 MySQL 存储过程中常见的编程语句串联起来了。
+
+下面这张表建议收藏，以后写存储过程可以随时查阅。
+
+| 分类     | 语句                     | 主要作用         |
+| -------- | ------------------------ | ---------------- |
+| 基本结构 | `BEGIN ... END`          | 定义代码块       |
+| 变量     | `DECLARE`                | 声明局部变量     |
+| 变量     | `SET`                    | 给变量赋值       |
+| 变量     | `SELECT INTO`            | 查询并赋值       |
+| 参数     | `IN`                     | 输入参数         |
+| 参数     | `OUT`                    | 输出参数         |
+| 参数     | `INOUT`                  | 输入输出参数     |
+| 条件     | `IF ... ELSEIF ... ELSE` | 条件判断         |
+| 条件     | `CASE`                   | 多分支判断       |
+| 条件     | `EXISTS`                 | 判断数据是否存在 |
+| 循环     | `WHILE`                  | 条件循环         |
+| 循环     | `REPEAT ... UNTIL`       | 先执行后判断     |
+| 循环     | `LOOP`                   | 自定义循环       |
+| 流程控制 | `LEAVE`                  | 退出代码块或循环 |
+| 流程控制 | `ITERATE`                | 跳过当前循环     |
+| 游标     | `DECLARE CURSOR`         | 声明游标         |
+| 游标     | `OPEN`                   | 打开游标         |
+| 游标     | `FETCH`                  | 读取游标数据     |
+| 游标     | `CLOSE`                  | 关闭游标         |
+| 异常处理 | `DECLARE HANDLER`        | 声明异常处理器   |
+| 异常处理 | `SIGNAL`                 | 主动抛出异常     |
+| 异常处理 | `RESIGNAL`               | 重新抛出异常     |
+| 事务     | `START TRANSACTION`      | 开始事务         |
+| 事务     | `COMMIT`                 | 提交事务         |
+| 事务     | `ROLLBACK`               | 回滚事务         |
+
+## **十八、建议按照这个顺序学习**
+
+考虑到你已经学习过 MySQL 触发器、事件、存储过程和存储函数，我建议接下来按照以下顺序巩固，不必一次性全部掌握。
+
+## **MySQL 存储过程学习路线**
+
+1. **第一阶段：基础语法**
+
+   优先掌握
+
+   - BEGIN / END
+   - DECLARE
+   - SET
+   - SELECT INTO
+   - IN / OUT / INOUT
+
+2. **第二阶段：条件判断**
+
+   - IF / ELSEIF / ELSE
+   - CASE
+   - EXISTS
+   - 常见条件运算符
+
+3. **第三阶段：循环控制**
+
+   - WHILE
+   - REPEAT
+   - LOOP
+   - LEAVE
+   - ITERATE
+
+4. **第四阶段：数据库高级操作**
+
+   - CURSOR
+   - HANDLER
+   - SIGNAL / RESIGNAL
+   - 事务控制
+
+5. **第五阶段：综合实战**
+
+   将变量、查询、判断、循环、异常处理和事务组合起来，编写完整的业务存储过程。
+
+## **十九、第一阶段动手练习**
+
+先不要急着学习所有高级语句。建议先用最基础的语句完成下面这个练习。
+
+**需求：编写一个存储过程，根据传入的学生姓名查询成绩，并判断成绩等级。**
+
+要求：
+
+1. 使用 `IN` 接收学生姓名。
+2. 使用 `DECLARE` 声明成绩变量。
+3. 使用 `SELECT INTO` 查询成绩。
+4. 使用 `IF ... ELSEIF ... ELSE` 判断等级。
+5. 使用 `SELECT` 输出姓名、成绩和等级。
+
+预期结果：
+
+| 姓名 | 成绩 | 等级   |
+| ---- | ---- | ------ |
+| 张三 | 95   | 优秀   |
+| 李四 | 75   | 及格   |
+| 王五 | 50   | 不及格 |
+
+**你想采用哪种方式继续学习？**
+
+按照学习路线，从第一阶段开始，逐条语句讲解并练习。
+
+直接通过一个完整的学生成绩管理案例，逐步学习所有语句。
+
+先整理一份包含语法、示例和注意事项的完整速查手册。
+
+按这个方向继续学习
+
+我的建议是采用第一种：**每次掌握一两个语句，先理解语法，再看完整示例，最后自己编写代码并运行验证。**这样学得更扎实。
+
+
 # **MySQL 存储过程（Stored Procedure）从入门到掌握**
 
 存储过程是 MySQL 中非常重要的编程功能。学习存储过程之前，你已经接触过 MySQL 的触发器，例如：
