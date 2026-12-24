@@ -96,7 +96,90 @@ char ch1 = 'a';
 | float | System.Single | ushort | System.UInt16 |
 | int | System.Int32 | string | System.String |
 
-### 7.什么是结构类型？如何声明和使用？
+### 7.Struct类型
+
+Struct类型即：结构类型，也称结构体。
+
+Struct 就是把多个相关的数据组织在一起，形成一种新的值类型。
+
+假设我们要保存一个学生的信息。
+
+如果不使用结构体：
+
+```
+string name = "张三";
+int age = 18;
+double score = 95.5;
+```
+
+这里有三个独立的变量。
+
+如果有 100 个学生，就需要管理大量变量，非常麻烦。
+
+这时候可以使用结构体。
+
+```csharp
+struct Student
+{
+    public string name;
+    public int age;
+    public double score;
+}
+```
+
+这段代码定义了一个名为 `Student` 的结构体。
+
+可以理解为：我们自己定义了一种新的数据类型，叫作 `Student`。
+
+一个 Student 由三个相关的数据成员组成。
+
+定义结构体之后，就可以像使用 `int`、`string` 一样使用它。
+
+```csharp
+struct Student
+{
+    public string name;
+    public int age;
+    public double score;
+}
+
+class Program
+{
+    static void Main()
+    {
+        // 创建结构体变量
+        Student stu1;
+
+        // 给成员赋值
+        stu1.name = "张三";
+        stu1.age = 18;
+        stu1.score = 95.5;
+
+        // 输出成员
+        Console.WriteLine(stu1.name);
+        Console.WriteLine(stu1.age);
+        Console.WriteLine(stu1.score);
+    }
+}
+```
+
+输出：
+
+```
+张三
+18
+95.5
+```
+
+这里有三个重要知识点：
+
+1. `struct Student`：定义结构体。
+2. `Student stu1`：创建结构体变量。
+3. `stu1.name`：访问结构体中的成员。
+
+注意：这里使用 `.` 运算符访问结构体成员。
+
+快速掌握 C# 的 struct，核心只需抓住一点：它是值类型，赋值即复制。
 
 结构类型是一种自定义类型，可以存储多个不同类型的数据。它是值类型，变量的值保存在栈内存区域。
 
@@ -111,110 +194,524 @@ struct 结构类型名称
     [字段访问修饰符] 数据类型 字段n;
 }
 ```
+**如何创建结构体变量？**
 
-**示例：**
+定义结构体之后，就可以像使用 `int`、`string` 一样使用它。
 
 ```csharp
 struct Student
 {
-    public int xh;       //学号
-    public string xm;    //姓名
-    public char xb;      //性别
-    public int nl;       //年龄
-    public double cj;    //成绩
+    public string name;
+    public int age;
+    public double score;
 }
-```
 
-**定义变量：** `Student stu1;`
-
-**访问字段：** `stu1.xh`（结构变量.字段名）
-
-**【例3-1】结构类型应用：**
-
-```csharp
-namespace proj2_1
+class Program
 {
-    class Program
+    static void Main()
     {
-        struct student    //结构类型的定义应放在Main函数的外面
-        {
-            public int xh;       //学号
-            public string xm;    //姓名
-            public char xb;      //性别
-            public int nl;       //年龄
-            public double cj;    //成绩
-        }
-        static void Main(string[] args)
-        {
-            student stu1;
-            stu1.xh = 202200101;
-            stu1.xm = "李雷";
-            stu1.xb = '男';
-            stu1.nl = 17;
-            stu1.cj = 375.5;
-            Console.WriteLine("学号为：{0} 姓名为：{1} 性别为：{2} 年龄为：{3} 成绩为：{4}",
-                stu1.xh, stu1.xm, stu1.xb, stu1.nl, stu1.cj);
-            Console.ReadLine();
-        }
+        // 创建结构体变量
+        Student stu1;
+
+        // 给成员赋值
+        stu1.name = "张三";
+        stu1.age = 18;
+        stu1.score = 95.5;
+
+        // 输出成员
+        Console.WriteLine(stu1.name);
+        Console.WriteLine(stu1.age);
+        Console.WriteLine(stu1.score);
     }
 }
 ```
 
-运行结果：`202200101 姓名为：李雷 性别为：男 年龄为：17 成绩为：375.5`
+输出：
 
-### 8.什么是枚举类型？如何声明和使用？
+```
+张三
+18
+95.5
+```
 
-枚举类型是一种自定义数据类型，允许用符号代表数据。使用enum关键字声明。
+这里有三个重要知识点：
 
-**声明格式：**
+1. `struct Student`：定义结构体。
+2. `Student stu1`：创建结构体变量。
+3. `stu1.name`：访问结构体中的成员。
+
+注意：这里使用 `.` 运算符访问结构体成员。
+
+**结构体可以创建多个变量**
+
+这是结构体非常实用的地方。
+
+例如，我们需要保存三个学生的信息：
+
+```csharp
+Student stu1;
+Student stu2;
+Student stu3;
+```
+
+分别赋值：
+
+```csharp
+stu1.name = "张三";
+stu1.age = 18;
+stu1.score = 95;
+
+stu2.name = "李四";
+stu2.age = 19;
+stu2.score = 88;
+
+stu3.name = "王五";
+stu3.age = 18;
+stu3.score = 92;
+```
+
+每个结构体变量都有自己独立的数据。
+
+**三个 Student 变量**
+
+**stu1**
+
+张三
+
+18岁
+
+95分
+
+**stu2**
+
+李四
+
+19岁
+
+88分
+
+**stu3**
+
+王五
+
+18岁
+
+92分
+
+三个变量属于同一种 Student 类型，但保存不同学生的数据。
+
+**四、结构体可以包含方法吗？**
+
+可以！
+
+结构体不仅可以包含变量，还可以包含方法。
+
+例如：
+
+```csharp
+struct Student
+{
+    public string name;
+    public int age;
+    public double score;
+
+    // 定义方法
+    public void ShowInfo()
+    {
+        Console.WriteLine("姓名：" + name);
+        Console.WriteLine("年龄：" + age);
+        Console.WriteLine("成绩：" + score);
+    }
+}
+```
+
+调用方法：
+
+```csharp
+Student stu1;
+
+stu1.name = "张三";
+stu1.age = 18;
+stu1.score = 95;
+
+stu1.ShowInfo();
+```
+
+输出：
+
+```
+姓名：张三
+年龄：18
+成绩：95
+```
+
+这里要理解：
+
+**结构体可以同时包含数据和操作这些数据的方法。**
+
+**结构体可以使用构造函数吗？**
+
+可以。
+
+构造函数的作用是：创建结构体变量时，初始化成员数据。
+
+例如：
+
+```csharp
+struct Student
+{
+    public string name;
+    public int age;
+    public double score;
+
+    // 构造函数
+    public Student(string n, int a, double s)
+    {
+        name = n;
+        age = a;
+        score = s;
+    }
+}
+```
+
+创建变量：
+
+```csharp
+Student stu1 = new Student("张三", 18, 95.5);
+
+Console.WriteLine(stu1.name);
+Console.WriteLine(stu1.age);
+Console.WriteLine(stu1.score);
+```
+
+输出：
+
+```
+张三
+18
+95.5
+```
+
+这样就不需要创建变量之后，再逐个赋值了。
+
+注意：在 C# 中，结构体的实例构造函数必须确保所有实例字段在构造函数正常返回前都得到赋值。
+
+**结构体和数组有什么区别？**
+
+结合前面学习枚举时讨论过的数组，这里再区分一下。
+
+| 对比     | 数组             | 结构体           |
+| -------- | ---------------- | ---------------- |
+| 主要作用 | 存储一组数据     | 组织多个相关成员 |
+| 数据类型 | 通常是同一种类型 | 可以是不同类型   |
+| 访问方式 | 下标 `[]`        | 成员名 `.`       |
+| 示例     | `int[] scores`   | `Student stu`    |
+
+例如：
+
+数组：
+
+```csharp
+int[] scores = { 90, 85, 95 };
+```
+
+结构体：
+
+```csharp
+struct Student
+{
+    public string name;
+    public int age;
+    public double score;
+}
+```
+
+数组是把多个成绩放在一起。
+
+结构体是把一个学生的姓名、年龄、成绩组织在一起。
+
+**结构体和类有什么区别？**
+
+这是学习结构体必须了解的知识点。
+
+C# 中，`struct` 和 `class` 都可以定义自己的数据类型。
+
+但是，它们最重要的区别是：
+
+**Struct（结构体）**
+
+值类型
+
+赋值时，通常复制整个值。
+
+**Class（类）**
+
+引用类型
+
+赋值时，复制对象引用，两个变量可以指向同一个对象。
+
+看一个实际例子。
+
+**1. 结构体赋值**
+
+```csharp
+struct Student
+{
+    public int age;
+}
+
+Student stu1;
+stu1.age = 18;
+
+Student stu2 = stu1;
+
+stu2.age = 20;
+
+Console.WriteLine(stu1.age);
+Console.WriteLine(stu2.age);
+```
+
+输出：
+
+```
+18
+20
+```
+
+为什么？
+
+因为 `stu2 = stu1` 复制了 stu1 中的值。
+
+修改 stu2，不会影响 stu1。
+
+**2. 类赋值**
+
+```csharp
+class Student
+{
+    public int age;
+}
+
+Student stu1 = new Student();
+stu1.age = 18;
+
+Student stu2 = stu1;
+
+stu2.age = 20;
+
+Console.WriteLine(stu1.age);
+Console.WriteLine(stu2.age);
+```
+
+输出：
+
+```
+20
+20
+```
+
+为什么？
+
+因为 stu1 和 stu2 引用的是同一个对象。
+
+修改 stu2.age，stu1.age 也会发生变化。
+
+补充：值类型和引用类型的区别，不等于简单的栈和堆区别。结构体也可以作为类的字段或数组元素存储在其他对象内部。
+
+**初学者需要掌握的知识点总结**
+
+| 知识点     | 关键语法                 | 重要程度 |
+| ---------- | ------------------------ | -------- |
+| 定义结构体 | `struct Student`         | 必须掌握 |
+| 创建变量   | `Student stu`            | 必须掌握 |
+| 访问成员   | `stu.name`               | 必须掌握 |
+| 成员赋值   | `stu.age = 18`           | 必须掌握 |
+| 定义方法   | `public void ShowInfo()` | 必须掌握 |
+| 构造函数   | `Student(...)`           | 建议掌握 |
+| 结构体赋值 | `stu2 = stu1`            | 必须掌握 |
+| 值类型特征 | 赋值复制值               | 必须掌握 |
+
+总结
+
+**Struct 是值类型，用来把多个相关的数据和操作组织成一个整体；Class 是引用类型，可以通过对象引用共享同一个对象。**
+
+
+快速上手路径：
+
+1. 写一个 Point struct，包含 X、Y 两个属性，体验赋值复制。
+2. 给它加一个 readonly 方法，观察编译器行为。
+3. 改成 readonly struct，感受不可变设计的约束。
+4. 对比用 class 实现同样功能，体会“改一个变量是否影响另一个”的差异。
+
+
+**Struct 入门测试**
+
+**1. C# 使用哪个关键字定义结构体？**
+- class
+- struct
+- enum
+- void
+
+**2. 如何访问结构体 stu 中的 age 成员？**
+- stu[age]
+- stu->age
+- stu.age
+- stu(age)
+
+**3. 结构体属于哪一种数据类型？**
+- 引用类型
+- 值类型
+- 字符串类型
+- 数组类型
+
+### 8.枚举类型入门
+
+定义：枚举就是给一组整数赋予有意义的名称。
+原因：通过类型系统区分不同类别的数值，将一组相关常量组织成独立的数据类型。
+语法：
 
 ```csharp
 enum 枚举名
 {
-    枚举成员1,
-    枚举成员2,
-    ...
+    成员1,
+    成员2,
+    成员3
 }
 ```
 
-**示例：** `enum season { spring, summer, autumn, winter }`
-
-> 默认情况下，第1个枚举成员的值取0，后面的每一个按1递增。
-
-**定义变量：** `season jj1;`
-
-**赋值：** `jj1 = season.spring;`
-
-**【例3-2】枚举类型应用：**
+示例：
 
 ```csharp
-namespace proj2_2
+// 表示方向
+enum Direction
 {
-    class Program
-    {
-        enum season    //枚举类型的定义应放在Main函数的外面
-        {
-            spring,
-            summer,
-            autumn,
-            winter
-        }
-        static void Main(string[] args)
-        {
-            season cj1, xj2, qj3, dj4;
-            cj1 = season.spring;
-            xj2 = season.summer;
-            qj3 = season.autumn;
-            dj4 = season.winter;
-            Console.WriteLine("春季为：{0}  夏季为：{1}  秋季为：{2}  冬季为：{3}",
-                cj1, xj2, qj3, dj4);
-            Console.ReadLine();
-        }
-    }
+    Up = 0,
+    Down = 1,
+    Left = 2,
+    Right = 3
+}
+
+// 实际上，C# 会自动给枚举成员分配整数值
+enum Season 
+{ 
+    Spring, 
+    Summer, 
+    Autumn, 
+    Winter 
+}
+
+Console.WriteLine((int)Season.Spring); // 0
+Console.WriteLine((int)Season.Summer); // 1
+Console.WriteLine((int)Season.Autumn); // 2
+Console.WriteLine("春季为：{0}  夏季为：{1}  秋季为：{2}  冬季为：{3}",cj1, xj2, qj3, dj4);
+
+
+// 还可以不连续指定
+enum Level
+{
+    Easy = 1,
+    Medium = 5,
+    Hard = 10
 }
 ```
 
-运行结果：`春季为: spring  夏季为: summer  秋季为: autumn  冬季为: winter`
+注意：
+1. enum是声明枚举类型的关键字
+2. 枚举名和枚举成员推荐使用帕斯卡命名法
+3. 默认情况下，第1个枚举成员的值取0，后面的每一个按1递增。
+4. 如果没有指定后续成员的值，则会在前一个成员的基础上加 1。
+
+使用枚举：
+```csharp
+Direction dir = Direction.Up;
+Console.WriteLine(dir);  // 输出Up
+```
+
+常见应用：
+
+枚举最大的价值之一，就是让程序判断条件更加直观。枚举常在 if 和 switch 中的应用
+
+1. 判断用户选择的方向：
+
+```csharp
+enum Direction
+{
+    Up,
+    Down,
+    Left,
+    Right
+}
+
+Direction dir = Direction.Up;
+
+switch (dir)
+{
+    case Direction.Up:
+        Console.WriteLine("向上移动");
+        break;
+
+    case Direction.Down:
+        Console.WriteLine("向下移动");
+        break;
+
+    case Direction.Left:
+        Console.WriteLine("向左移动");
+        break;
+
+    case Direction.Right:
+        Console.WriteLine("向右移动");
+        break;
+}
+```
+
+总结：
+
+1. enum：定义枚举类型。
+2. Week.Monday：访问枚举成员。
+3. 默认从 0 开始：可以自己指定整数值。
+4. (int)：枚举转换成整数。
+5. ToString()：枚举转换成字符串。
+
+测试题：
+
+```
+1. C# 定义枚举类型使用哪个关键字？
+- class
+- enum
+- struct
+- int
+
+
+2. 下面枚举中，Tuesday 默认对应多少？
+enum Week { Monday, Tuesday, Wednesday }
+- 0
+- 1
+- 2
+- 3
+
+
+3. 下面代码输出什么？
+enum Color { Red=5, Green, Blue }
+Console.WriteLine((int)Color.Blue);
+- 5
+- 6
+- 7
+- 0
+
+
+4. 哪种写法正确？
+- Week day = Monday;
+- int day = Week.Monday;
+- Week day = Week.Monday;
+- Week day = "Monday";
+
+
+5. 枚举转换为字符串，常用哪个方法？
+- ToInt()
+- ToString()
+- ParseInt()
+- ConvertString()
+```
 
 ### 子任务二 引用类型
 
@@ -331,3 +828,354 @@ int j = (int)obj;      //拆箱（必须显式转换）
 ```
 
 > 拆箱转换必须执行显式转换，这是它与装箱转换的不同之处，并且在执行拆箱操作时，要符合类型一致的原则。
+
+
+## 数据类型转换
+
+C# 类型转换的 4 种方式
+
+1.**隐式转换**：即自动转换。不需要写转换代码，编译器自动完成。
+
+适用情况：小范围转大范围。当目标类型能够容纳原类型的所有数值时，通常可以自动转换。
+
+```csharp
+int a = 100;
+
+double b = a;
+
+Console.WriteLine(b);  // 100
+```
+
+常见情况：
+
+| 原类型    | 目标类型   | 是否可以隐式转换 |
+| ------ | ------ | -------- |
+| int    | long   | 可以       |
+| int    | double | 可以       |
+| int    | float  | 可以       |
+| float  | double | 可以       |
+| byte   | int    | 可以       |
+| double | int    | 不可以      |
+
+注意：这里的大小不仅仅是占用字节数，还涉及数值范围和精度。
+
+记忆：**能安全转换，编译器就可能自动帮你转换。**
+
+2.使用 `(目标类型)`括号强转
+
+当你需要把一个数值类型转换成另一个数值类型，而且不能隐式转换时，使用强制类型转换。
+
+
+```csharp
+double a = 3.14;
+int b = (int)a;  // 3
+```
+
+```csharp
+double a = 3.99;
+
+int b = (int)a;
+
+Console.WriteLine(b);  // 3
+```
+
+注意：这里不是四舍五入，而是直接截断小数部分。
+
+再看一个例子：
+
+```csharp
+int a = 100;
+
+byte b = (byte)a;
+
+Console.WriteLine(b);  // 100
+```
+
+但是：
+
+```csharp
+int a = 300;
+
+byte b = (byte)a;
+
+Console.WriteLine(b);  // 44（默认非 checked 上下文）
+```
+
+因为 byte 的范围是 0～255，超出范围后会发生数值回绕。
+
+记忆：**数值类型之间需要手动转换，优先考虑强制类型转换。**
+
+
+**3. int.Parse()：字符串转数字**
+
+当你确定字符串里面一定是合法数字时，使用 Parse。
+
+
+记住一句话：合法数字不是说它看起来像数字，而是说它符合目标数据类型的转换规则。 例如 "123.45" 对 int.Parse() 不合法，但对 double.Parse() 就是合法的。
+
+
+
+```csharp
+string str = "123";
+
+int num = int.Parse(str);
+
+Console.WriteLine(num + 10);  // 133
+```
+
+但是，如果字符串不是合法数字：
+
+```csharp
+string str = "abc";
+
+int num = int.Parse(str);
+```
+
+程序就会抛出 `FormatException` 异常。
+
+适用场景：
+
+- 字符串内容确定是合法数字。
+- 你希望转换失败时直接报告异常。
+
+这里的合法数字，指的是：字符串里面的内容，符合目标数据类型所要求的数字格式，能够成功转换成对应的数值。
+
+注意：字符串 "123" 本身还是字符串，并不是整数。只是它的内容符合整数的格式。
+
+一、什么样的字符串是合法数字？
+
+以 int.Parse() 为例：
+
+|字符串 |是否合法|原因|
+|---|---|---|
+|"123" |合法|正整数|
+|"-123"|合法 |负整数|
+|"0" |合法  |零|
+|"123.5" |不合法 |包含小数点|
+|"abc"  |不合法 |包含字母|
+|"12abc" |不合法 |数字和字母混合|
+|""  |不合法 |空字符串|
+|"12 34" |不合法 |数字中间有空格|
+
+这里说的合法，是针对 int.Parse() 而言。
+
+
+二、通过代码理解
+
+情况1：合法字符串，可以成功转换。
+string str = "123";
+
+int num = int.Parse(str);
+
+Console.WriteLine(num + 10);  // 133
+
+
+执行过程：
+1. "123" 是字符串。
+2. int.Parse() 检查字符串内容。
+3. 发现符合整数格式。
+4. 转换成整数 123。
+情况2：不合法字符串，转换失败。
+string str = "abc";
+
+int num = int.Parse(str);
+
+Console.WriteLine(num);
+
+
+运行时会发生异常：
+
+FormatException：格式异常。
+
+因为 "abc" 不符合整数格式。
+三、那么，如何判断字符串是否合法？
+这就要用到我们刚才学习的 TryParse()。
+
+```csharp
+string str = "123";
+
+if (int.TryParse(str, out int num))
+{
+    Console.WriteLine("转换成功：" + num);
+}
+else
+{
+    Console.WriteLine("输入的不是合法整数！");
+}
+
+```
+
+假设用户输入 "abc"：
+
+程序不会因为转换失败而抛出格式异常，而是进入 else。
+
+
+四、给你一个小练习
+下面哪一个字符串可以成功执行 int.Parse()？
+请选择正确答案：
+"123.45"
+"2026"
+"Hello123"
+"12 34"
+
+
+
+
+
+4.**TryParse 转换**
+
+安全转换
+
+转换失败不会抛出格式异常，而是返回 false。
+
+```csharp
+string s = "123";
+
+int.TryParse(s, out int a);
+```
+
+**5. Convert.ToInt32()：通用转换**
+
+例如：
+
+```csharp
+string str = "123";
+
+int num = Convert.ToInt32(str);
+
+Console.WriteLine(num);
+```
+
+看起来和 Parse 很像，但它有一个非常重要的区别：
+
+```csharp
+string str = null;
+
+int a = int.Parse(str);          // 抛出异常
+int b = Convert.ToInt32(str);    // 结果为 0
+```
+
+另外，Convert 还可以转换其他类型：
+
+```csharp
+double a = 3.8;
+
+int b = Convert.ToInt32(a);
+
+Console.WriteLine(b);  // 4
+```
+
+注意：Convert.ToInt32 对小数采用四舍五入规则（更准确地说是中点取偶数），而 `(int)` 是直接截断。
+
+例如：
+
+```csharp
+Console.WriteLine((int)3.5);               // 3
+Console.WriteLine(Convert.ToInt32(3.5));   // 4
+Console.WriteLine(Convert.ToInt32(4.5));   // 4
+```
+
+**6. int.TryParse()：最推荐掌握的安全转换**
+
+假设你让用户输入年龄：
+
+```csharp
+Console.WriteLine("请输入年龄：");
+
+string str = Console.ReadLine();
+
+int age;
+
+if (int.TryParse(str, out age))
+{
+    Console.WriteLine("你的年龄是：" + age);
+}
+else
+{
+    Console.WriteLine("输入的不是合法整数！");
+}
+```
+
+这里重点理解：
+
+```csharp
+int.TryParse(str, out age)
+```
+
+它有两个作用：
+
+1. 尝试将 str 转换成 int。
+2. 转换成功返回 true，并把结果赋值给 age；失败返回 false，age 为 0。
+
+因此：
+
+**用户输入的数据不确定时，优先使用 TryParse。**
+
+
+
+四种方法对比：一张表记住**
+
+| 方法                  | 主要用途     | 转换失败            |
+| ------------------- | -------- | --------------- |
+| `(int)`             | 数值类型之间转换 | 可能截断或溢出         |
+| `int.Parse()`       | 字符串转整数   | 抛出异常            |
+| `Convert.ToInt32()` | 多种类型转整数  | 可能抛出异常，null 转 0 |
+| `int.TryParse()`    | 字符串安全转整数 | 返回 false        |
+
+还有一个很重要的知识点：
+
+不同目标类型也有对应的方法。
+
+```csharp
+int.Parse("123");
+double.Parse("3.14");
+float.Parse("3.14");
+decimal.Parse("3.14");
+bool.Parse("true");
+```
+
+小测验
+
+
+**1. 已知 double a = 3.14，需要将它转换成 int，直接去掉小数部分。**
+
+- A. int.Parse(a)
+- B. (int)a
+- C. Convert.ToInt32(a)
+- D. int.TryParse(a, out b)
+
+**2. 用户通过 Console.ReadLine() 输入年龄，无法确定输入的内容是否合法。**
+
+- A. int.Parse()
+- B. (int)
+- C. int.TryParse()
+- D. Convert.ToInt32()
+
+**3. 已知 string str = "123"，确定字符串是合法整数，需要转换成 int。**
+
+- A. int.Parse(str)
+- B. (int)str
+- C. str.ToInt()
+- D. int.TryParse(str)
+
+**4. Convert.ToInt32(3.5) 的结果是什么？**
+
+- A. 3
+- B. 4
+- C. 3.5
+- D. 报错
+
+**5. Convert.ToInt32(null) 的结果是什么？**
+
+- A. 报错
+- B. null
+- C. 0
+- D. -1
+
+**类型转换口诀**
+
+- 小范围转大范围：**隐式转换**
+- 数值类型互相转换：**强制转换**
+- 字符串确定合法：**Parse**
+- 多种类型需要转换：**Convert**
+- 用户输入不确定：**TryParse**
