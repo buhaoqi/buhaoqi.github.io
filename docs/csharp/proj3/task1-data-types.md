@@ -8,9 +8,7 @@ slug: /csharp/proj3/task1-data-types
 tags: [C#, 项目三, 任务一, 对口升学]
 ---
 
-## 知识点
-
-### 1.C#中的数据类型如何分类？
+## 一、数据类型分类
 
 C#中的数据类型分为引用类型和值类型，其划分依据是数据类型中的存储内容。值类型是直接存储值，引用类型存储的是对值的引用。
 
@@ -32,9 +30,9 @@ C# 数据类型
     └── 数组
 ```
 
-### 子任务一 值类型
+## 二、值类型
 
-### 2.整数类型有哪8种？
+### 1.整数类型有哪8种？
 
 | 类型标识符 | 说明 | 占用位数 | 取值范围 |
 |---|---|---|---|
@@ -49,7 +47,7 @@ C# 数据类型
 
 > 所占的二进制位数越多，表示的数值的取值范围越大。
 
-### 3.实数类型有哪3种？
+### 2.实数类型有哪3种？
 
 | 类型标识符 | 说明 | 占用位数 | 精度 | 取值范围 |
 |---|---|---|---|---|
@@ -66,25 +64,52 @@ float theMySum = 9.27f;
 decimal myMoney = 1.12m;
 ```
 
-> decimal类型非常适合金融和货币方面的计算。
+decimal类型非常适合金融和货币方面的计算。
+>
+> 实数，简单说就是数轴上所有点对应的数。它把我们平时用的各种数统一起来，包括：
+> 
+> - 有理数：整数（如 -3、0、5）、分数（如 1/2、-3/4）、有限小数和无限循环小数（如 0.333…）
+> - 无理数：无限不循环小数，如 √2 ≈ 1.414…、π ≈ 3.14159…
+> 
+> 所以实数集 = 有理数 + 无理数，通常记作 ℝ。实数与虚数合起来构成复数。
+>
+> 一句话总结：实数就是日常生活中用来度量长度、重量、时间等连续量的那类数，是数轴上所有点的总称。
+> 
+> 整数是实数的一个子集，实数范围大得多。
+> 整数是"一个个孤立"的数，实数是"连成一片"的数。整数只是实数轴上稀疏分布的一些点。
+> "实数"和"小数"不是并列的两类数，而是数与写法的关系。但日常语境里说"小数"，通常指非整数的小数，
 
-### 4.字符类型是什么？
+### 3.字符类型是什么？
 
 字符类型主要用来存储单个字符，采用Unicode字符集表示形式，占用16位（两字节）内存空间。标识符是char。
+
+它本质上是一个 16 位无符号整数（UTF-16 代码单元），而不是一个完整的“字符”。
 
 ```csharp
 char ch1 = 'a';
 ```
 
-> 注意：`'a'` 表示一个字符，`"a"` 表示一个字符串（虽然只有一个字符，但由于使用双引号，所以是字符串而不是字符）。
+> 注意：
+> 1.char 支持递增递减（如 c++），但 char + char 或 char + int 的结果类型是 int，不会自动变回 char。需要显式转换：
 
-### 5.布尔类型是什么？
+```csharp
+char a = 'A';
+// char b = a + 1;        // 编译错误
+char b = (char)(a + 1);   // 正确，得到 'B'
+```
+
+> 2.转换不对称：char 可以隐式转换为 ushort、int、uint、long、ulong、float、double、decimal 等数值类型。但反过来，没有任何类型能隐式转成 char，必须显式强转。这意味着把整数赋给 char 时，必须写 (char)65 这样的转换
+> 3. 默认值是`\0`(空字符) 不是空格。
+
+### 4.布尔类型是什么？
 
 布尔类型数据用于表示逻辑真和逻辑假，标识符是bool。只有两个值：`true`（真）和 `false`（假）。
 
 > 注意：在C#中，bool类型不能直接转换为int类型。例如 `int a = (2 < 3)` 在C#中是不允许的。
 
-### 6.简单类型对应的.NET Framework系统类型别名是什么？
+### 5.简单类型的系统别名
+
+简单类型对应的.NET Framework系统类型别名
 
 | C#类型 | .NET Framework类型 | C#类型 | .NET Framework类型 |
 |---|---|---|---|
@@ -96,7 +121,12 @@ char ch1 = 'a';
 | float | System.Single | ushort | System.UInt16 |
 | int | System.Int32 | string | System.String |
 
-### 7.Struct类型
+注意：
+1. 布尔值不存在隐式或显示转换。不能与整数相互转换。
+2. 默认值是false
+3. 任何比较表达式的结果都是布尔类型
+
+### 6.Struct类型
 
 Struct类型即：结构类型，也称结构体。
 
@@ -564,7 +594,7 @@ Console.WriteLine(stu2.age);
 - 字符串类型
 - 数组类型
 
-### 8.枚举类型入门
+### 7.枚举类型
 
 定义：枚举就是给一组整数赋予有意义的名称。
 原因：通过类型系统区分不同类别的数值，将一组相关常量组织成独立的数据类型。
@@ -713,9 +743,9 @@ Console.WriteLine((int)Color.Blue);
 - ConvertString()
 ```
 
-### 子任务二 引用类型
+## 三、引用类型
 
-### 9.object类型是什么？
+### 1.object类型是什么？
 
 object是C#中所有类型（包括所有的值类型和引用类型）的基类，C#中的所有类型都直接或间接地从object类中继承而来。对于一个object类型的变量可以赋任何类型的值。
 
@@ -728,49 +758,22 @@ object obj2 = "China";  //定义obj2对象并赋初值
 
 > object关键字是System.Object类的别名。
 
-### 10.string类型是什么？
+### 2.string类型是什么？
 
 string类型表示一个Unicode字符序列，专门用于对字符串进行操作。string是System.String类的别名，在C#中string和String类型是等同的。
 
-### 子任务三 值类型与引用类型的区别
-
-### 11.值类型与引用类型有什么区别？
+## 四、值类型 VS 引用类型
 
 - **值类型**：直接存储其值，在栈中操作，编译时分配内存空间，占用预定长的字节数，访问速度快
 - **引用类型**：存储对值的引用，在堆中分配存储单元，程序运行中动态分配内存，内存开销大、访问速度稍慢
 
 > 引用类型类似于银行账户的钱在银行里，住户手中持有存折，要想取钱，需要凭借存折在银行支取。
 
-### 子任务四 类型转换
+## 五、类型转换
 
-### 12.什么是隐式转换？
 
-隐式转换是系统默认的不需要加以声明就可以进行的转换。编译器不需要对转换进行详细的检查就能安全地执行转换。
 
-**规则：** 任何一个源类型A，只要取值范围包含在目标类型B中，就可以隐式转化为类型B。
-
-**C#中支持的隐式转换（表3-4）：**
-
-| 源类型 | 目标类型 |
-|---|---|
-| sbyte | short、int、long、float、double、decimal |
-| byte | short、ushort、int、uint、long、ulong、float、double、decimal |
-| short | int、long、float、double、decimal |
-| ushort | int、uint、long、ulong、float、double、decimal |
-| int | long、float、double、decimal |
-| uint | long、ulong、float、double、decimal |
-| long | float、double、decimal |
-| ulong | float、double、decimal |
-| char | ushort、int、uint、long、ulong、float、double、decimal |
-| float | double |
-
-```csharp
-int i = 5;
-long j = i;        //隐式转换
-double d1 = 12.5f; //隐式转换
-```
-
-### 13.什么是显式转换（强制转换）？
+### 2.括号强转
 
 显式转换需要用户明确地指定要转换的类型。
 
@@ -783,7 +786,7 @@ double d1 = 12.5f; //隐式转换
 
 > 注意：从float、double、decimal到整数的转换将通过舍入得到最接近的整型值，如果超出目标类型范围则出现转换异常。例如 `(int)2e10f` 将产生溢出错误。
 
-### 14.Parse方法如何使用？
+### 3.Parse方法转换
 
 Parse方法可以将特定格式的字符串转换为数值型。
 
@@ -796,7 +799,7 @@ float x = float.Parse("200.0");
 
 > 注意：`int.Parse("200.0")` 会报错，因为"200.0"的格式不符合int类型。
 
-### 15.Convert类的方法如何使用？
+### 4.Convert类转换
 
 Convert类提供了一些方法，将一种基本数据类型转换为另一种基本数据类型。
 
@@ -809,7 +812,7 @@ float f = Convert.ToSingle(k);
 
 > Convert类支持的转换类型几乎涵盖C#中所有的基础类型：Boolean、Char、SByte、Byte、Int16、Int32、Int64、UInt16、UInt32、UInt64、Single、Double、Decimal、DateTime和String。
 
-### 16.什么是装箱和拆箱？
+## 六、什么是装箱和拆箱？
 
 **（1）装箱转换：** 将一个值类型的数据隐式地转换成一个对象类型的数据。就是创建一个object类型的实例，并把该值类型的值复制给这个object实例。
 
@@ -830,14 +833,13 @@ int j = (int)obj;      //拆箱（必须显式转换）
 > 拆箱转换必须执行显式转换，这是它与装箱转换的不同之处，并且在执行拆箱操作时，要符合类型一致的原则。
 
 
-## 数据类型转换
+## 五、隐式类型转换
 
-C# 类型转换的 4 种方式
+定义：由编译器自动完成的转换。不需要手写转换代码。特点是：编译器保证安全，所以不需要你操心
 
-1.**隐式转换**：即自动转换。不需要写转换代码，编译器自动完成。
+转换规则：小范围转大范围。只要类型A的范围属于类型B，就可以隐式转化为类型B。
 
-适用情况：小范围转大范围。当目标类型能够容纳原类型的所有数值时，通常可以自动转换。
-
+例如
 ```csharp
 int a = 100;
 
@@ -846,74 +848,113 @@ double b = a;
 Console.WriteLine(b);  // 100
 ```
 
-常见情况：
+C#中支持的隐式转换：
 
-| 原类型    | 目标类型   | 是否可以隐式转换 |
-| ------ | ------ | -------- |
-| int    | long   | 可以       |
-| int    | double | 可以       |
-| int    | float  | 可以       |
-| float  | double | 可以       |
-| byte   | int    | 可以       |
-| double | int    | 不可以      |
+- 小范围整数 → 大范围整数：byte → short → int → long → float/double/decimal 等
+- 整数 → 浮点类型：int → float/double/decimal
+- 派生类 → 基类（引用类型）
+- char → int（因为 char 本质是 16 位无符号整数）
 
-注意：这里的大小不仅仅是占用字节数，还涉及数值范围和精度。
+| 源类型 | 目标类型 |
+|---|---|
+| sbyte | short、int、long、float、double、decimal |
+| byte | short、ushort、int、uint、long、ulong、float、double、decimal |
+| short | int、long、float、double、decimal |
+| ushort | int、uint、long、ulong、float、double、decimal |
+| int | long、float、double、decimal |
+| uint | long、ulong、float、double、decimal |
+| long | float、double、decimal |
+| ulong | float、double、decimal |
+| char | ushort、int、uint、long、ulong、float、double、decimal |
+| float | double |
 
-记忆：**能安全转换，编译器就可能自动帮你转换。**
+## 六、显式类型转换
+### 1.定义
+定义：显示转换就是需要手写转换代码的类型转。特点：编译器不保证安全，需要你自己负责
 
-2.使用 `(目标类型)`括号强转
+转换规则：通常用强制类型转换运算符 (目标类型) 或 交给方法完成。
 
-当你需要把一个数值类型转换成另一个数值类型，而且不能隐式转换时，使用强制类型转换。
-
+比如：
 
 ```csharp
-double a = 3.14;
-int b = (int)a;  // 3
+double d = 3.14;
+int i = (int)d;          // double → int，显式转换，小数部分被截断，i = 3
+
+long big = 10000000000;
+int small = (int)big;    // long → int，可能溢出
 ```
 
+### 2. 括号强转(大转小)
+
+用途：用于向下转型和拆箱。当从范围较大或精度较高的类型转向范围较小或精度较低的类型时，必须使用括号强转
+
+- 浮点转整数：如 (int)3.14，小数部分被截断，结果为 3。
+- 大范围整数转小范围整数：如 (int)longValue，可能发生溢出或截断。
+- 整数转 char：char 没有预定义的隐式转换，必须显式强转，如 (char)65。
+- 浮点类型之间：除 float 到 double 是隐式外，其他方向（如 double 到 float）都需要强转。
+
+
+①数值类型之间
+
 ```csharp
+double d = 3.14;
+int i = (int)d;              // 3，小数部分截断（不是四舍五入）
+
 double a = 3.99;
-
 int b = (int)a;
+Console.WriteLine(b);  // 3  这里不是四舍五入，而是直接截断小数部分。
 
-Console.WriteLine(b);  // 3
-```
-
-注意：这里不是四舍五入，而是直接截断小数部分。
-
-再看一个例子：
-
-```csharp
-int a = 100;
-
-byte b = (byte)a;
-
-Console.WriteLine(b);  // 100
-```
-
-但是：
-
-```csharp
 int a = 300;
-
 byte b = (byte)a;
-
 Console.WriteLine(b);  // 44（默认非 checked 上下文）
+// 因为 byte 的范围是 0～255，超出范围后会发生数值回绕。
+// 记忆：**数值类型之间需要手动转换，优先考虑强制类型转换。**
+
+long big = 10000000000L;
+int small = (int)big;        // 溢出，结果不是预期值，且默认不抛异常
+
+float f = 3.14f;
+double d2 = f;               // float → double 是隐式，不需要括号
+float f2 = (float)d2;        // double → float 需要强转，可能丢精度
+
+int n = 65;
+char c = (char)n;            // 'A'，整数转 char 必须显式
+int back = c;                // char → int 是隐式，不需要括号
+
 ```
 
-因为 byte 的范围是 0～255，超出范围后会发生数值回绕。
+②引用类型向下转型
 
-记忆：**数值类型之间需要手动转换，优先考虑强制类型转换。**
+```csharp
+class Animal { }
+class Dog : Animal { }
 
+Animal a = new Dog();
+Dog d = (Dog)a;              // 基类 → 派生类，必须强转，运行时成功
 
-**3. int.Parse()：字符串转数字**
+Animal a2 = new Animal();
+Dog d2 = (Dog)a2;            // 运行时抛出 InvalidCastException
 
-当你确定字符串里面一定是合法数字时，使用 Parse。
+```
 
+③拆箱
 
-记住一句话：合法数字不是说它看起来像数字，而是说它符合目标数据类型的转换规则。 例如 "123.45" 对 int.Parse() 不合法，但对 double.Parse() 就是合法的。
+```csharp
+object obj = 42;             // 装箱
+int x = (int)obj;            // 拆箱，必须显式强转
 
+object obj2 = "hello";
+int y = (int)obj2;           // 运行时抛 InvalidCastException
+```
 
+### 3.类型.Parse()：字符串转数字
+
+定义：专用于将字符串解析为指定数值类型，解析失败时抛出异常，成功时直接返回转换后的值。
+
+解析规则：
+
+- 字符串里面一定是合法数字时，使用 Parse。
+- 合法数字不是说它看起来像数字，而是说它符合目标数据类型所要求的数字格式。 例如 "123.45" 对 int.Parse() 不合法，但对 double.Parse() 就是合法的。
 
 ```csharp
 string str = "123";
@@ -923,28 +964,17 @@ int num = int.Parse(str);
 Console.WriteLine(num + 10);  // 133
 ```
 
+注意：字符串 "123" 本身还是字符串，并不是整数。只是它的内容符合整数的格式。
+
 但是，如果字符串不是合法数字：
 
 ```csharp
 string str = "abc";
 
-int num = int.Parse(str);
+int num = int.Parse(str); // 抛出 `FormatException` 异常。
 ```
 
-程序就会抛出 `FormatException` 异常。
-
-适用场景：
-
-- 字符串内容确定是合法数字。
-- 你希望转换失败时直接报告异常。
-
-这里的合法数字，指的是：字符串里面的内容，符合目标数据类型所要求的数字格式，能够成功转换成对应的数值。
-
-注意：字符串 "123" 本身还是字符串，并不是整数。只是它的内容符合整数的格式。
-
-一、什么样的字符串是合法数字？
-
-以 int.Parse() 为例：
+什么样的字符串是合法数字？以 int.Parse() 为例：
 
 |字符串 |是否合法|原因|
 |---|---|---|
@@ -959,36 +989,155 @@ int num = int.Parse(str);
 
 这里说的合法，是针对 int.Parse() 而言。
 
-
-二、通过代码理解
-
 情况1：合法字符串，可以成功转换。
+```csharp
 string str = "123";
-
 int num = int.Parse(str);
-
 Console.WriteLine(num + 10);  // 133
-
+```
 
 执行过程：
+
+```
 1. "123" 是字符串。
 2. int.Parse() 检查字符串内容。
 3. 发现符合整数格式。
 4. 转换成整数 123。
+```
+
 情况2：不合法字符串，转换失败。
+```csharp
 string str = "abc";
-
 int num = int.Parse(str);
-
 Console.WriteLine(num);
-
+```
 
 运行时会发生异常：
 
+```
 FormatException：格式异常。
+```
 
 因为 "abc" 不符合整数格式。
-三、那么，如何判断字符串是否合法？
+
+①基本用法：字符串转数值
+
+```csharp
+int a = int.Parse("123");           // 123
+double b = double.Parse("3.14");    // 3.14
+decimal c = decimal.Parse("19.99"); // 19.99m
+bool d = bool.Parse("true");        // true（不区分大小写）
+```
+
+②带格式的解析
+
+`Parse` 有重载可以指定数字样式和区域文化：
+
+```csharp
+// 允许千位分隔符
+int n = int.Parse("1,234", NumberStyles.AllowThousands);  // 1234
+
+// 指定文化（小数点符号不同）
+double d = double.Parse("3,14", CultureInfo.GetCultureInfo("de-DE")); // 3.14
+
+// 十六进制
+int hex = int.Parse("FF", NumberStyles.HexNumber);        // 255
+```
+
+③枚举解析
+
+```csharp
+enum Color { Red, Green, Blue }
+
+Color c1 = Enum.Parse<Color>("Red");        // Color.Red
+Color c2 = (Color)Enum.Parse(typeof(Color), "2"); // 按数值解析，得到 Blue
+```
+
+④日期时间解析
+
+```csharp
+DateTime dt = DateTime.Parse("2024-01-15");           // 2024/1/15
+DateTime dt2 = DateTime.Parse("2024-01-15 14:30:00");
+```
+
+⑤失败时抛异常（需要捕获）
+
+```csharp
+try
+{
+    int x = int.Parse("abc");   // 抛 FormatException
+}
+catch (FormatException)
+{
+    Console.WriteLine("格式错误");
+}
+
+try
+{
+    int y = int.Parse(null);    // 抛 ArgumentNullException
+}
+catch (ArgumentNullException)
+{
+    Console.WriteLine("输入为 null");
+}
+
+try
+{
+    int z = int.Parse("999999999999"); // 超出 int 范围，抛 OverflowException
+}
+catch (OverflowException)
+{
+    Console.WriteLine("数值溢出");
+}
+```
+
+⑥与 `TryParse` 对比（推荐用于不可靠输入）
+
+```csharp
+// Parse：失败抛异常，适合确信格式正确的场景
+int a = int.Parse("123");
+
+// TryParse：失败返回 false，不抛异常，适合用户输入
+if (int.TryParse(userInput, out int b))
+{
+    Console.WriteLine($"解析成功：{b}");
+}
+else
+{
+    Console.WriteLine("输入无效");
+}
+```
+
+⑦常见错误写法
+
+```csharp
+// 错误：Parse 只接受 string，不能传 int
+// int x = int.Parse(123);        // 编译错误
+
+// 错误：字符串含内部空格
+// int y = int.Parse("1 2");      // FormatException
+
+// 错误：空字符串
+// int z = int.Parse("");         // FormatException
+```
+
+**一句话总结**：`Parse()` 的典型用法是 `目标类型.Parse("字符串")`，支持格式和文化重载，也用于枚举和日期；但它失败即抛异常，因此对用户输入等不可靠来源应改用 `TryParse()`。
+
+
+
+### 4.**TryParse 转换**
+
+安全转换
+
+转换失败不会抛出格式异常，而是返回 false。
+
+```csharp
+string s = "123";
+
+int.TryParse(s, out int a);
+```
+
+如何判断字符串是否合法？
 这就要用到我们刚才学习的 TryParse()。
 
 ```csharp
@@ -1004,6 +1153,8 @@ else
 }
 
 ```
+
+
 
 假设用户输入 "abc"：
 
@@ -1022,19 +1173,45 @@ else
 
 
 
-4.**TryParse 转换**
 
-安全转换
 
-转换失败不会抛出格式异常，而是返回 false。
+### 5.Convert类：通用转换
 
-```csharp
-string s = "123";
+用途：Convert 类的核心特点是：它提供了一组静态方法，用于在 .NET 基类型之间进行转换，并且对 null 的处理比 Parse 更宽容（通常返回默认值而非抛异常）
 
-int.TryParse(s, out int a);
-```
+`Convert` 类的静态方法主要按“目标类型”命名，核心形式是 `To目标类型(源值)`。常见方法可分为以下几类：
 
-**5. Convert.ToInt32()：通用转换**
+#### 数值类型转换
+将值转换为指定的数值类型，覆盖 `ToInt32`、`ToInt64`、`ToDouble`、`ToDecimal`、`ToByte` 等。
+*   `Convert.ToInt32(value)`：转 32 位有符号整数
+*   `Convert.ToDouble(value)`：转双精度浮点数
+*   `Convert.ToDecimal(value)`：转十进制数
+*   `Convert.ToByte(value)`：转 8 位无符号整数
+
+#### 布尔与字符转换
+*   `Convert.ToBoolean(value)`：转布尔值（数值非零为 `true`，字符串只认 `"True"`/`"False"`）
+*   `Convert.ToChar(value)`：转 Unicode 字符（字符串取第一个字符）
+
+#### 字符串与日期转换
+*   `Convert.ToString(value)`：转字符串，支持指定进制（如 `ToString(255, 16)` 得 `"ff"`）
+*   `Convert.ToDateTime(value)`：转日期时间，`null` 返回 `DateTime.MinValue`
+
+#### 进制转换（带 base 参数）
+将指定进制的字符串转为整数，或将整数转为指定进制字符串。
+*   `Convert.ToInt32("FF", 16)`：十六进制转十进制，得 `255`
+*   `Convert.ToString(5, 2)`：十进制转二进制，得 `"101"`
+
+#### Base64 编码
+*   `Convert.ToBase64String(byte[])`：字节数组转 Base64 字符串
+*   `Convert.FromBase64String(string)`：Base64 字符串转字节数组
+
+#### 动态与通用转换
+*   `Convert.ChangeType(value, type)`：运行时按指定 `Type` 转换对象
+*   `Convert.GetTypeCode(value)`：获取对象的 `TypeCode`
+*   `Convert.IsDBNull(value)`：判断是否为数据库空值
+
+**一句话总结**：`Convert` 的静态方法以 `To目标类型` 为主，覆盖数值、布尔、字符、字符串、日期、进制及 Base64 编码；对 `null` 通常返回默认值而非抛异常，这是它与 `Parse` 的关键差异。
+
 
 例如：
 
@@ -1133,6 +1310,136 @@ float.Parse("3.14");
 decimal.Parse("3.14");
 bool.Parse("true");
 ```
+
+
+`Convert` 类的核心特点是：它提供了一组**静态方法**，用于在 .NET 基类型之间进行转换，并且对 `null` 的处理比 `Parse` 更宽容（通常返回默认值而非抛异常）。
+
+#### 数值类型互转
+
+`Convert` 可以在各种数值类型之间转换，包括缩小转换（可能溢出）和扩大转换。
+
+```csharp
+double d = 23.15;
+int i = Convert.ToInt32(d);        // 23（四舍五入，不是截断）
+long l = Convert.ToInt64(12534);   // 12534
+decimal dec = Convert.ToDecimal(12534); // 12534m
+
+// 缩小转换可能溢出
+try
+{
+    byte b = Convert.ToByte(10000); // 超出 byte 范围
+}
+catch (OverflowException)
+{
+    Console.WriteLine("数值超出 byte 范围");
+}
+```
+
+注意：`Convert.ToInt32(23.15)` 的结果是 `23`，但 `Convert.ToInt32(23.5)` 会得到 `24`（银行家舍入），这与括号强转的截断行为不同。
+
+#### 字符串转数值
+
+`Convert.ToInt32(string)` 内部使用 `Parse`，但关键区别在于对 `null` 的处理。
+
+```csharp
+int a = Convert.ToInt32("123");     // 123
+double b = Convert.ToDouble("3.14"); // 3.14
+
+// 与 int.Parse 的关键差异：null 不抛异常
+int c = Convert.ToInt32(null);      // 返回 0，而不是抛 ArgumentNullException
+
+// 格式错误仍然抛异常
+try
+{
+    int d = Convert.ToInt32("abc"); // FormatException
+}
+catch (FormatException)
+{
+    Console.WriteLine("格式无效");
+}
+```
+
+#### 转换为布尔值
+
+`Convert.ToBoolean` 对数值和字符串的处理规则不同。
+
+```csharp
+// 数值：非零为 true，零为 false
+bool b1 = Convert.ToBoolean(1);     // true
+bool b2 = Convert.ToBoolean(0);     // false
+bool b3 = Convert.ToBoolean(-24);   // true
+
+// 字符串：只认 "True" / "False"（忽略大小写和首尾空格）
+bool b4 = Convert.ToBoolean("true");   // true
+bool b5 = Convert.ToBoolean("False");  // false
+
+// 字符串 "1" 或 "0" 会抛 FormatException
+try
+{
+    bool b6 = Convert.ToBoolean("1"); // FormatException
+}
+catch (FormatException)
+{
+    Console.WriteLine("字符串必须是 True 或 False");
+}
+
+// null 返回 false
+bool b7 = Convert.ToBoolean(null);  // false
+```
+
+#### 转换为字符串（含进制转换）
+
+`Convert.ToString` 支持将整数转换为指定进制的字符串，也支持 `null` 安全处理。
+
+```csharp
+// 基本转换
+string s1 = Convert.ToString(123);      // "123"
+string s2 = Convert.ToString(null);     // ""（空字符串，不抛异常）
+
+// 进制转换
+string hex = Convert.ToString(255, 16); // "ff"（十六进制）
+string bin = Convert.ToString(5, 2);    // "101"（二进制）
+
+// 反向：从指定进制字符串转回整数
+int fromHex = Convert.ToInt32("FF", 16); // 255
+int fromBin = Convert.ToInt32("101", 2); // 5
+```
+
+#### 转换为日期时间
+
+`Convert.ToDateTime` 将字符串转为 `DateTime`，`null` 返回 `DateTime.MinValue`。
+
+```csharp
+DateTime dt1 = Convert.ToDateTime("2024-01-15");
+DateTime dt2 = Convert.ToDateTime("05/01/1996");
+DateTime dt3 = Convert.ToDateTime("Tue Apr 28, 2009");
+
+// null 不抛异常，返回最小值
+DateTime dtNull = Convert.ToDateTime(null); // DateTime.MinValue
+
+// 格式错误抛 FormatException
+try
+{
+    DateTime bad = Convert.ToDateTime("not a date");
+}
+catch (FormatException)
+{
+    Console.WriteLine("日期格式无效");
+}
+```
+
+#### 与 `Parse` / 强转的关键差异
+
+| 场景 | `Convert` | `Parse` | 括号强转 |
+|---|---|---|---|
+| `null` 转 `int` | 返回 `0` | 抛 `ArgumentNullException` | 不适用 |
+| `null` 转 `string` | 返回 `""` | 不适用 | 不适用 |
+| `double` 转 `int` | 四舍五入 | 不适用 | 截断小数 |
+| 字符串格式错误 | 抛 `FormatException` | 抛 `FormatException` | 不适用（编译错误） |
+
+**一句话总结**：`Convert` 适合需要**对 `null` 宽容处理**或**进行进制转换**的场景；如果输入来源可靠且追求性能，`Parse`/`TryParse` 更直接；如果需要在数值类型间做截断式转换，括号强转更符合预期。
+
+
 
 小测验
 
