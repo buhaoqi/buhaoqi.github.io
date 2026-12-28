@@ -53,6 +53,72 @@ const sidebars = {
         'csharp/proj1/task6-exercises', // 任务六 同步实验与训练
       ],
     },
+    // 典型算法
+    {
+      type: 'category',
+      label: '典型算法', // 分组标题
+      collapsible: true, // 可折叠（默认true）
+      collapsed: false, // 默认展开（根据需要改true为折叠）
+      items: [
+        {
+          type: 'category',
+          label: '数学算法',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'csharp/proj1/algorithm/mathmetics/isprime', // 
+            'csharp/proj1/algorithm/mathmetics/isgcd', // 最大公约数
+            'csharp/proj1/algorithm/mathmetics/sum-average', // 累加与平均值
+            'csharp/proj1/algorithm/mathmetics/factorial', // 阶乘
+            'csharp/proj1/algorithm/mathmetics/fibonacci', // 斐波那契数列
+          ],
+        },
+        {
+          type: 'category',
+          label: '排序算法',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'csharp/proj1/algorithm/sorts/bubble-sorts', // 冒泡排序
+            'csharp/proj1/algorithm/sorts/selection-sort', // 选择排序
+            'csharp/proj1/algorithm/sorts/insertion-sort', // 插入排序
+          ],
+        },
+        {
+          type: 'category',
+          label: '查找算法',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'csharp/proj1/algorithm/search/sequential-search', // 顺序查找
+            'csharp/proj1/algorithm/search/binary-search', // 二分查找
+          ],
+        },
+        {
+          type: 'category',
+          label: '递归算法',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'csharp/proj1/algorithm/recursion/recursion-basics', // 递归入门
+            'csharp/proj1/algorithm/recursion/factorial-recursive', // 递归求阶乘
+            'csharp/proj1/algorithm/recursion/sum-recursive', // 递归求和
+            'csharp/proj1/algorithm/recursion/fibonacci-recursive', // 递归求斐波那契
+            'csharp/proj1/algorithm/recursion/tower-of-hanoi', // 汉诺塔
+          ],
+        },
+        {
+          type: 'category',
+          label: '加密算法',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'csharp/proj1/algorithm/encryption/caesar-cipher', // 凯撒密码
+            'csharp/proj1/algorithm/encryption/substitution-cipher', // 字母倒序替换
+          ],
+        },
+      ],
+    },
 
     // 项目二：C#概述（一级分类）
     {
