@@ -203,10 +203,21 @@ const sidebars = {
       collapsible: true,
       collapsed: false,
       items: [
-        'csharp/proj7/task1-class', // 任务一 类
-        'csharp/proj7/task2-method', // 任务二 方法
-        'csharp/proj7/task4-exercises', // 任务四 同步实验
-        'csharp/proj7/task5-exercises', // 任务五 同步训练
+        'csharp/proj7/overview',
+        'csharp/proj7/class_basics/class',
+        'csharp/proj7/class_basics/fields',
+        'csharp/proj7/class_basics/constructor',
+        'csharp/proj7/class_basics/property',
+        'csharp/proj7/class_basics/static-class',
+        'csharp/proj7/class_basics/this',
+        'csharp/proj7/class_basics/modifiers',
+        'csharp/proj7/class_basics/nested-class',
+        'csharp/proj7/method_basics/overview-method', 
+        'csharp/proj7/method_basics/what-method-is', 
+        'csharp/proj7/method_basics/parameters', 
+        'csharp/proj7/method_basics/reload', 
+        'csharp/proj7/exercise1',
+        'csharp/proj7/exercise2',
       ],
     },
     // 项目八 面向对象编程
@@ -216,7 +227,9 @@ const sidebars = {
       collapsible: true,
       collapsed: false,
       items: [
-        'csharp/proj8/task1-encapsulation-inheritance',
+        'csharp/proj8/overview',
+        'csharp/proj8/task1-encapsulation',
+        'csharp/proj8/task1-inheritance',
         'csharp/proj8/task2-polymorphism',
         'csharp/proj8/task3-interface',
         'csharp/proj8/task4-delegate',
